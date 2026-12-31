@@ -124,16 +124,21 @@ body {
 .poster-box {
     position: relative;
     width: 100%;
-    height: 245px;
+    aspect-ratio: 2 / 3;
     background: #0d0e12;
     border-bottom: 1px solid var(--border-sharp);
     overflow: hidden;
+}
+
+.poster-box-game {
+    aspect-ratio: 3 / 4;
 }
 
 .poster-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: top center;
     filter: contrast(1.04) saturate(0.92);
     transition: transform 0.35s ease, filter 0.35s ease;
 }

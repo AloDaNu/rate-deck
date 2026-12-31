@@ -2,8 +2,9 @@
 @{
     ViewData["Title"] = Model.Media.Title;
     var isAuth = User.Identity?.IsAuthenticated == true;
-    var fallback = $"https://placehold.co/900x450/111215/8b92a5?text={Uri.EscapeDataString(Model.Media.Title)}";
+    var fallback = $"https://placehold.co/400x600/111215/8b92a5?text={Uri.EscapeDataString(Model.Media.Title)}";
     var poster = string.IsNullOrWhiteSpace(Model.Media.PosterUrl) ? fallback : Model.Media.PosterUrl;
+    var heroAspect = Model.Media.MediaType == "Game" ? "aspect-[3/4]" : "aspect-[2/3]";
     var ratingClass = Model.AverageRating >= 9 ? "rating-masterpiece"
         : Model.AverageRating >= 7 ? "rating-great"
         : Model.AverageRating >= 5 ? "rating-good" : "rating-bad";
@@ -35,39 +36,47 @@
     </div>
 
     <div class="retro-panel overflow-hidden">
-        <div class="relative h-64 sm:h-80 bg-[#0d0e12]">
-            <img src="@poster" alt="@Model.Media.Title" class="w-full h-full object-cover" onerror="this.src='@fallback'" />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#111215] via-[#111215]/50 to-transparent"></div>
+        <div class="relative bg-[#0d0e12] p-5 sm:p-7 overflow-hidden">
+            <img src="@poster" alt="" aria-hidden="true"
+                 class="absolute inset-0 w-full h-full object-cover blur-2xl opacity-30 scale-110 pointer-events-none"
+                 onerror="this.style.display='none'" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#111215] via-[#111215]/75 to-[#111215]/55 pointer-events-none"></div>
 
-            <div class="absolute bottom-5 left-5 right-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div>
-                    <div class="flex flex-wrap gap-1.5 mb-2">
-                        <span class="px-2 py-0.5 font-mono-retro text-[11px] font-bold bg-[#e8a838] text-[#111215]">
-                            @(Model.Media.MediaType == "Movie" ? "FILM" : "GAME")
-                        </span>
-                        @if (Model.Media.MediaType == "Movie")
-                        {
-                            <span class="px-2 py-0.5 font-mono-retro text-[11px] font-bold bg-[#181a20] text-[#eef0f4] border border-[#2e323d]">
-                                @(Model.Media.Origin == "Русский" ? "RU" : "INTL")
-                            </span>
-                        }
-                        else
-                        {
-                            foreach (var p in Model.Media.Platforms)
-                            {
-                                <span class="plat-tag">@p</span>
-                            }
-                        }
-                        @foreach (var g in Model.Media.Genres)
-                        {
-                            <span class="genre-tag @(g.Name == "Рофл" ? "genre-tag-rofl" : "")">@g.Name</span>
-                        }
-                    </div>
-                    <h1 class="text-2xl sm:text-4xl font-bold text-white font-display uppercase tracking-tight">@Model.Media.Title</h1>
+            <div class="relative z-10 flex flex-col sm:flex-row sm:items-end gap-5 sm:gap-7">
+                <div class="w-40 sm:w-48 @heroAspect shrink-0 bg-[#0d0e12] border border-[#2e323d] shadow-[4px_4px_0px_#07080a] overflow-hidden">
+                    <img src="@poster" alt="@Model.Media.Title" class="w-full h-full object-cover object-top" onerror="this.src='@fallback'" />
                 </div>
 
-                <div class="rating-badge @ratingClass text-base px-4 py-2 shrink-0">
-                    @Model.AverageRating.ToString("0.0") / 10
+                <div class="flex-1 flex flex-col sm:flex-row sm:items-end justify-between gap-4 min-w-0">
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap gap-1.5 mb-2.5">
+                            <span class="px-2 py-0.5 font-mono-retro text-[11px] font-bold bg-[#e8a838] text-[#111215]">
+                                @(Model.Media.MediaType == "Movie" ? "FILM" : "GAME")
+                            </span>
+                            @if (Model.Media.MediaType == "Movie")
+                            {
+                                <span class="px-2 py-0.5 font-mono-retro text-[11px] font-bold bg-[#181a20] text-[#eef0f4] border border-[#2e323d]">
+                                    @(Model.Media.Origin == "Русский" ? "RU" : "INTL")
+                                </span>
+                            }
+                            else
+                            {
+                                foreach (var p in Model.Media.Platforms)
+                                {
+                                    <span class="plat-tag">@p</span>
+                                }
+                            }
+                            @foreach (var g in Model.Media.Genres)
+                            {
+                                <span class="genre-tag @(g.Name == "Рофл" ? "genre-tag-rofl" : "")">@g.Name</span>
+                            }
+                        </div>
+                        <h1 class="text-2xl sm:text-4xl font-bold text-white font-display uppercase tracking-tight leading-tight">@Model.Media.Title</h1>
+                    </div>
+
+                    <div class="rating-badge @ratingClass text-base px-4 py-2 shrink-0 self-start sm:self-end">
+                        @Model.AverageRating.ToString("0.0") / 10
+                    </div>
                 </div>
             </div>
         </div>

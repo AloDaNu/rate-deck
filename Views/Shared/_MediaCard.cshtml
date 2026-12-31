@@ -1,7 +1,8 @@
 @model MediaReviewsPortal.Models.MediaCardViewModel
 @{
-    var fallback = $"https://placehold.co/600x400/111215/8b92a5?text={Uri.EscapeDataString(Model.Title)}";
+    var fallback = $"https://placehold.co/400x600/111215/8b92a5?text={Uri.EscapeDataString(Model.Title)}";
     var poster = string.IsNullOrWhiteSpace(Model.PosterUrl) ? fallback : Model.PosterUrl;
+    var posterBoxClass = Model.MediaType == "Game" ? "poster-box poster-box-game" : "poster-box";
     var ratingClass = Model.AverageRating >= 9 ? "rating-masterpiece"
         : Model.AverageRating >= 7 ? "rating-great"
         : Model.AverageRating >= 5 ? "rating-good"
@@ -9,7 +10,7 @@
 }
 <a asp-controller="Media" asp-action="Details" asp-route-id="@Model.Id"
    class="retro-card flex flex-col group overflow-hidden">
-    <div class="poster-box">
+    <div class="@posterBoxClass">
         <img src="@poster" alt="@Model.Title" class="poster-img" loading="lazy"
              onerror="this.src='@fallback'" />
         <div class="absolute inset-0 bg-gradient-to-t from-[#111215] via-transparent to-black/50"></div>

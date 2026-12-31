@@ -104,7 +104,7 @@
         <h2 class="text-lg font-bold text-[#eef0f4] font-display uppercase">Последние фильмы</h2>
         <a asp-controller="Media" asp-action="Movies" class="text-xs font-mono-retro text-[#e8a838] hover:underline">КАТАЛОГ -></a>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
         @foreach (var item in Model.LatestMovies)
         {
             @await Html.PartialAsync("_MediaCard", item)
@@ -117,7 +117,7 @@
         <h2 class="text-lg font-bold text-[#eef0f4] font-display uppercase">Последние игры</h2>
         <a asp-controller="Media" asp-action="Games" class="text-xs font-mono-retro text-[#2dd4bf] hover:underline">КАТАЛОГ -></a>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
         @foreach (var item in Model.LatestGames)
         {
             @await Html.PartialAsync("_MediaCard", item)
