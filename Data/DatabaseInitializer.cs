@@ -37,11 +37,122 @@ public class DatabaseInitializer
         if (usersCount > 0)
         {
             _logger.LogInformation("База данных PostgreSQL уже инициализирована ({UsersCount} пользователей).", usersCount);
+            await MergeDuplicateMediaItemsAsync(conn);
             return;
         }
 
         _logger.LogInformation("Первичное заполнение базы данных PostgreSQL через ADO.NET...");
         await SeedAllAsync(conn);
+        await MergeDuplicateMediaItemsAsync(conn);
+    }
+
+    private async Task MergeDuplicateMediaItemsAsync(NpgsqlConnection conn)
+    {
+        var items = new List<(Guid Id, string Title, string MediaType, string? PosterUrl, DateTime CreatedAt)>();
+        const string loadSql = "SELECT id, title, media_type, poster_url, created_at FROM media_items ORDER BY created_at ASC;";
+        await using (var cmd = new NpgsqlCommand(loadSql, conn))
+        await using (var reader = await cmd.ExecuteReaderAsync())
+        {
+            while (await reader.ReadAsync())
+            {
+                items.Add((
+                    reader.GetGuid(0),
+                    reader.GetString(1),
+                    reader.GetString(2),
+                    reader.IsDBNull(3) ? null : reader.GetString(3),
+                    reader.GetDateTime(4)
+                ));
+            }
+        }
+
+        static string NormalizeTitle(string title)
+        {
+            var norm = title.Trim().ToLowerInvariant();
+            if (norm == "k-pop demon hunters") return "kpop охотницы на демонов";
+            return string.Join(' ', norm.Split(' ', StringSplitOptions.RemoveEmptyEntries));
+        }
+
+        static int PosterScore(string? url)
+        {
+            if (string.IsNullOrWhiteSpace(url)) return 0;
+            if (url.Contains("600x900", StringComparison.OrdinalIgnoreCase)) return 5;
+            if (url.Contains("kinopoisk", StringComparison.OrdinalIgnoreCase)) return 4;
+            if (url.Contains("m.media-amazon", StringComparison.OrdinalIgnoreCase)) return 4;
+            if (url.Contains("steamstatic", StringComparison.OrdinalIgnoreCase)) return 4;
+            if (url.Contains("kinorium", StringComparison.OrdinalIgnoreCase)) return 3;
+            return 1;
+        }
+
+        var duplicateGroups = items
+            .GroupBy(x => (x.MediaType, Key: NormalizeTitle(x.Title)))
+            .Where(g => g.Count() > 1)
+            .ToList();
+
+        if (duplicateGroups.Count == 0) return;
+
+        await using var tx = await conn.BeginTransactionAsync();
+        try
+        {
+            var mergedCount = 0;
+            foreach (var group in duplicateGroups)
+            {
+                var ordered = group
+                    .OrderByDescending(x => PosterScore(x.PosterUrl))
+                    .ThenBy(x => x.CreatedAt)
+                    .ToList();
+
+                var canonical = ordered[0];
+                foreach (var dup in ordered.Skip(1))
+                {
+                    await using (var cmd = new NpgsqlCommand(@"
+                        INSERT INTO media_genres (media_item_id, genre_id)
+                        SELECT @targetId, genre_id FROM media_genres WHERE media_item_id = @dupId
+                        ON CONFLICT DO NOTHING;", conn, tx))
+                    {
+                        cmd.Parameters.AddWithValue("targetId", canonical.Id);
+                        cmd.Parameters.AddWithValue("dupId", dup.Id);
+                        await cmd.ExecuteNonQueryAsync();
+                    }
+
+                    await using (var cmd = new NpgsqlCommand(@"
+                        INSERT INTO folder_items (folder_id, media_item_id, added_by, note, added_at)
+                        SELECT folder_id, @targetId, added_by, note, added_at FROM folder_items WHERE media_item_id = @dupId
+                        ON CONFLICT DO NOTHING;", conn, tx))
+                    {
+                        cmd.Parameters.AddWithValue("targetId", canonical.Id);
+                        cmd.Parameters.AddWithValue("dupId", dup.Id);
+                        await cmd.ExecuteNonQueryAsync();
+                    }
+
+                    await using (var cmd = new NpgsqlCommand(@"
+                        UPDATE reviews SET media_item_id = @targetId
+                        WHERE media_item_id = @dupId
+                          AND user_id NOT IN (SELECT user_id FROM reviews WHERE media_item_id = @targetId);", conn, tx))
+                    {
+                        cmd.Parameters.AddWithValue("targetId", canonical.Id);
+                        cmd.Parameters.AddWithValue("dupId", dup.Id);
+                        await cmd.ExecuteNonQueryAsync();
+                    }
+
+                    await using (var cmd = new NpgsqlCommand("DELETE FROM media_items WHERE id = @dupId;", conn, tx))
+                    {
+                        cmd.Parameters.AddWithValue("dupId", dup.Id);
+                        await cmd.ExecuteNonQueryAsync();
+                    }
+
+                    mergedCount++;
+                }
+            }
+
+            await tx.CommitAsync();
+            _logger.LogInformation("Объединено дублирующихся карточек проектов: {MergedCount}.", mergedCount);
+        }
+        catch (Exception ex)
+        {
+            await tx.RollbackAsync();
+            _logger.LogError(ex, "Ошибка при объединении дублирующихся карточек.");
+            throw;
+        }
     }
 
     private async Task SeedAllAsync(NpgsqlConnection conn)
