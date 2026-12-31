@@ -106,18 +106,78 @@ public class PosterLookupService : IPosterLookupService
         var apiKey = Environment.GetEnvironmentVariable("TMDB_API_KEY")
             ?? _config["PosterLookup:TmdbApiKey"];
 
-        if (string.IsNullOrWhiteSpace(apiKey))
+        if (!string.IsNullOrWhiteSpace(apiKey))
         {
-            return new PosterSearchResponse
-            {
-                Message = "Для автопоиска фильмов добавьте переменную окружения TMDB_API_KEY (бесплатный ключ на themoviedb.org)."
-            };
+            var tmdbRes = await SearchTmdbMoviesAsync(query, apiKey.Trim());
+            if (tmdbRes.Items.Count > 0) return tmdbRes;
         }
 
+        return await SearchImdbSuggestionsAsync(query);
+    }
+
+    private async Task<PosterSearchResponse> SearchImdbSuggestionsAsync(string query)
+    {
         var results = new List<PosterSearchResult>();
         try
         {
-            var url = $"https://api.themoviedb.org/3/search/movie?api_key={Uri.EscapeDataString(apiKey.Trim())}&language=ru-RU&include_adult=false&query={Uri.EscapeDataString(query)}";
+            var url = $"https://v3.sg.media-imdb.com/suggestion/x/{Uri.EscapeDataString(query)}.json";
+            using var resp = await _httpClient.GetAsync(url);
+            if (!resp.IsSuccessStatusCode)
+            {
+                return new PosterSearchResponse { Message = "Не удалось получить постеры. Можно вставить URL вручную." };
+            }
+
+            await using var stream = await resp.Content.ReadAsStreamAsync();
+            using var doc = await JsonDocument.ParseAsync(stream);
+            if (doc.RootElement.TryGetProperty("d", out var items) && items.ValueKind == JsonValueKind.Array)
+            {
+                foreach (var item in items.EnumerateArray())
+                {
+                    if (!item.TryGetProperty("id", out var idEl) || idEl.ValueKind != JsonValueKind.String) continue;
+                    var id = idEl.GetString() ?? "";
+                    if (!id.StartsWith("tt", StringComparison.Ordinal)) continue;
+
+                    if (!item.TryGetProperty("i", out var imgEl) ||
+                        !imgEl.TryGetProperty("imageUrl", out var urlEl) ||
+                        urlEl.ValueKind != JsonValueKind.String) continue;
+
+                    var rawUrl = urlEl.GetString();
+                    if (string.IsNullOrWhiteSpace(rawUrl)) continue;
+
+                    var thumbUrl = rawUrl.Replace("._V1_.jpg", "._V1_UX500_.jpg", StringComparison.OrdinalIgnoreCase);
+                    var title = item.TryGetProperty("l", out var lEl) ? lEl.GetString() ?? query : query;
+                    int? year = item.TryGetProperty("y", out var yEl) && yEl.TryGetInt32(out var yVal) ? yVal : null;
+
+                    results.Add(new PosterSearchResult
+                    {
+                        Title = title,
+                        Year = year,
+                        PosterUrl = thumbUrl,
+                        Source = "IMDb"
+                    });
+
+                    if (results.Count >= 6) break;
+                }
+            }
+
+            return new PosterSearchResponse
+            {
+                Items = results,
+                Message = results.Count == 0 ? "Ничего не найдено. Попробуйте оригинальное или более короткое название." : null
+            };
+        }
+        catch
+        {
+            return new PosterSearchResponse { Message = "Ошибка подключения при поиске постера." };
+        }
+    }
+
+    private async Task<PosterSearchResponse> SearchTmdbMoviesAsync(string query, string apiKey)
+    {
+        var results = new List<PosterSearchResult>();
+        try
+        {
+            var url = $"https://api.themoviedb.org/3/search/movie?api_key={Uri.EscapeDataString(apiKey)}&language=ru-RU&include_adult=false&query={Uri.EscapeDataString(query)}";
             using var resp = await _httpClient.GetAsync(url);
             if (!resp.IsSuccessStatusCode)
             {
