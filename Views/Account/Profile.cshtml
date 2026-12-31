@@ -51,6 +51,25 @@
                     СОХРАНИТЬ
                 </button>
             </form>
+
+            <form asp-action="ChangePassword" method="post" class="space-y-3 pt-4 mt-5 border-t border-[#2e323d]">
+                <h3 class="text-[11px] font-mono-retro font-bold uppercase text-[#8b92a5]">СМЕНА ПАРОЛЯ</h3>
+                <div>
+                    <label class="block text-[10px] font-mono-retro text-[#8b92a5] mb-1">ТЕКУЩИЙ ПАРОЛЬ</label>
+                    <input type="password" name="currentPassword" required autocomplete="current-password" class="retro-input w-full px-3 py-2 text-sm" />
+                </div>
+                <div>
+                    <label class="block text-[10px] font-mono-retro text-[#8b92a5] mb-1">НОВЫЙ ПАРОЛЬ (МИН. 4)</label>
+                    <input type="password" name="newPassword" required minlength="4" autocomplete="new-password" class="retro-input w-full px-3 py-2 text-sm" />
+                </div>
+                <div>
+                    <label class="block text-[10px] font-mono-retro text-[#8b92a5] mb-1">ПОВТОРИТЕ ПАРОЛЬ</label>
+                    <input type="password" name="confirmPassword" required minlength="4" autocomplete="new-password" class="retro-input w-full px-3 py-2 text-sm" />
+                </div>
+                <button type="submit" class="w-full py-2 text-xs retro-btn retro-btn-teal">
+                    СМЕНИТЬ ПАРОЛЬ
+                </button>
+            </form>
         </div>
 
         <div class="lg:col-span-2 retro-panel p-6">

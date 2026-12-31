@@ -14,6 +14,7 @@ public interface IUserRepository
     Task<bool> UpdateRoleAsync(Guid userId, string role);
     Task<bool> ToggleActiveAsync(Guid userId);
     Task<bool> UpdateProfileAsync(Guid userId, string displayName, string bio, string avatarColor);
+    Task<bool> UpdatePasswordAsync(Guid userId, string passwordHash);
 }
 
 public class UserRepository : IUserRepository
@@ -140,6 +141,16 @@ public class UserRepository : IUserRepository
         cmd.Parameters.AddWithValue("displayName", displayName.Trim());
         cmd.Parameters.AddWithValue("bio", bio.Trim());
         cmd.Parameters.AddWithValue("color", avatarColor);
+        cmd.Parameters.AddWithValue("id", userId);
+        return await cmd.ExecuteNonQueryAsync() > 0;
+    }
+
+    public async Task<bool> UpdatePasswordAsync(Guid userId, string passwordHash)
+    {
+        await using var conn = await _dbFactory.CreateOpenConnectionAsync();
+        const string sql = "UPDATE users SET password_hash = @passwordHash WHERE id = @id;";
+        await using var cmd = new NpgsqlCommand(sql, conn);
+        cmd.Parameters.AddWithValue("passwordHash", passwordHash);
         cmd.Parameters.AddWithValue("id", userId);
         return await cmd.ExecuteNonQueryAsync() > 0;
     }

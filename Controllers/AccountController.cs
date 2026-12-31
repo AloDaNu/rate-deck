@@ -155,6 +155,40 @@ public class AccountController : Controller
         return RedirectToAction(nameof(Profile));
     }
 
+    [Authorize]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ChangePassword(string currentPassword, string newPassword, string confirmPassword)
+    {
+        var userId = User.GetUserId()!.Value;
+        var user = await _userRepo.GetByIdAsync(userId);
+        if (user == null) return RedirectToAction(nameof(Login));
+
+        if (string.IsNullOrEmpty(currentPassword) || !PasswordService.VerifyPassword(currentPassword, user.PasswordHash))
+        {
+            TempData["ToastError"] = "Текущий пароль указан неверно.";
+            return RedirectToAction(nameof(Profile));
+        }
+
+        if (string.IsNullOrEmpty(newPassword) || newPassword.Length < 4)
+        {
+            TempData["ToastError"] = "Новый пароль должен быть не короче 4 символов.";
+            return RedirectToAction(nameof(Profile));
+        }
+
+        if (newPassword != confirmPassword)
+        {
+            TempData["ToastError"] = "Новые пароли не совпадают.";
+            return RedirectToAction(nameof(Profile));
+        }
+
+        var newHash = PasswordService.HashPassword(newPassword);
+        await _userRepo.UpdatePasswordAsync(userId, newHash);
+
+        TempData["ToastSuccess"] = "Пароль успешно изменён!";
+        return RedirectToAction(nameof(Profile));
+    }
+
     public IActionResult AccessDenied()
     {
         return View();
