@@ -65,6 +65,7 @@ builder.Services.AddScoped<IMediaRepository, MediaRepository>();
 builder.Services.AddScoped<IGroupRepository, GroupRepository>();
 builder.Services.AddScoped<IAnalyticsRepository, AnalyticsRepository>();
 builder.Services.AddHttpClient<IWheelService, WheelService>();
+builder.Services.AddHttpClient<IPosterLookupService, PosterLookupService>();
 
 var app = builder.Build();
 

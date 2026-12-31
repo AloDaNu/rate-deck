@@ -1,6 +1,7 @@
 using MediaReviewsPortal.Infrastructure;
 using MediaReviewsPortal.Models;
 using MediaReviewsPortal.Repositories;
+using MediaReviewsPortal.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -9,10 +10,21 @@ namespace MediaReviewsPortal.Controllers;
 public class MediaController : Controller
 {
     private readonly IMediaRepository _mediaRepo;
+    private readonly IPosterLookupService _posterLookup;
 
-    public MediaController(IMediaRepository mediaRepo)
+    public MediaController(IMediaRepository mediaRepo, IPosterLookupService posterLookup)
     {
         _mediaRepo = mediaRepo;
+        _posterLookup = posterLookup;
+    }
+
+    [Authorize]
+    [HttpGet]
+    public async Task<IActionResult> FindPosters(string query, string type = "Movie")
+    {
+        var normalizedType = type.Equals("Game", StringComparison.OrdinalIgnoreCase) ? "Game" : "Movie";
+        var res = await _posterLookup.SearchAsync(query, normalizedType);
+        return Json(res);
     }
 
     public async Task<IActionResult> Movies(
@@ -107,6 +119,11 @@ public class MediaController : Controller
         {
             model.AvailableGenres = await _mediaRepo.GetGenresAsync(model.MediaType);
             return View(model);
+        }
+
+        if (string.IsNullOrWhiteSpace(model.PosterUrl) && !string.IsNullOrWhiteSpace(model.Title))
+        {
+            model.PosterUrl = await _posterLookup.FindFirstPosterUrlAsync(model.Title, model.MediaType);
         }
 
         var userId = User.GetUserId()!.Value;

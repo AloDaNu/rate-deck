@@ -37,8 +37,16 @@
 
             <div>
                 <label class="block text-[11px] font-mono-retro font-bold text-[#8b92a5] uppercase mb-1.5">НАЗВАНИЕ *</label>
-                <input asp-for="Title" class="retro-input w-full px-3.5 py-2.5 text-sm" placeholder="Например: Джентльмены" />
+                <div class="flex gap-2">
+                    <input asp-for="Title" id="mediaTitleInput" class="retro-input flex-1 px-3.5 py-2.5 text-sm" placeholder="@(isMovie ? "Например: Джентльмены" : "Например: Hades")" />
+                    <button type="button" id="findPosterBtn"
+                            class="px-3.5 py-2 text-[11px] shrink-0 retro-btn @(isMovie ? "retro-btn-primary" : "retro-btn-teal")">
+                        НАЙТИ ОБЛОЖКУ
+                    </button>
+                </div>
                 <span asp-validation-for="Title" class="text-xs text-[#e5484d]"></span>
+                <p id="posterLookupMsg" class="hidden text-[11px] font-mono-retro text-[#e8a838] mt-2"></p>
+                <div id="posterLookupResults" class="hidden grid grid-cols-3 sm:grid-cols-6 gap-2 mt-3"></div>
             </div>
 
             @if (isMovie)
@@ -116,11 +124,11 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div class="sm:col-span-2">
                     <label class="block text-[11px] font-mono-retro font-bold text-[#8b92a5] uppercase mb-1.5">URL ПОСТЕРА</label>
-                    <input asp-for="PosterUrl" class="retro-input w-full px-3.5 py-2.5 text-sm" placeholder="https://..." />
+                    <input asp-for="PosterUrl" id="posterUrlInput" class="retro-input w-full px-3.5 py-2.5 text-sm" placeholder="Оставь пустым — подтянется сам (или вставь URL)" />
                 </div>
                 <div>
                     <label class="block text-[11px] font-mono-retro font-bold text-[#8b92a5] uppercase mb-1.5">ГОД</label>
-                    <input asp-for="ReleaseYear" type="number" class="retro-input w-full px-3.5 py-2.5 text-sm" placeholder="2024" />
+                    <input asp-for="ReleaseYear" id="releaseYearInput" type="number" class="retro-input w-full px-3.5 py-2.5 text-sm" placeholder="2024" />
                 </div>
             </div>
 
@@ -133,3 +141,85 @@
         </form>
     </div>
 </div>
+
+<script>
+(() => {
+    const btn = document.getElementById('findPosterBtn');
+    const titleInput = document.getElementById('mediaTitleInput');
+    const urlInput = document.getElementById('posterUrlInput');
+    const yearInput = document.getElementById('releaseYearInput');
+    const msgEl = document.getElementById('posterLookupMsg');
+    const gridEl = document.getElementById('posterLookupResults');
+    const mediaType = '@Model.MediaType';
+
+    if (!btn || !titleInput) return;
+
+    btn.addEventListener('click', async () => {
+        const query = titleInput.value.trim();
+        msgEl.classList.add('hidden');
+        gridEl.innerHTML = '';
+        gridEl.classList.add('hidden');
+
+        if (query.length < 2) {
+            msgEl.textContent = 'Введите название (минимум 2 символа).';
+            msgEl.classList.remove('hidden');
+            return;
+        }
+
+        const origText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'ПОИСК...';
+
+        try {
+            const resp = await fetch(`/Media/FindPosters?query=${encodeURIComponent(query)}&type=${encodeURIComponent(mediaType)}`);
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            const data = await resp.json();
+
+            if (data.message) {
+                msgEl.textContent = data.message;
+                msgEl.classList.remove('hidden');
+            }
+
+            if (Array.isArray(data.items) && data.items.length > 0) {
+                gridEl.classList.remove('hidden');
+                for (const item of data.items) {
+                    const card = document.createElement('button');
+                    card.type = 'button';
+                    card.className = 'group text-left bg-[#12141a] border border-[#2e323d] hover:border-[#e8a838] overflow-hidden transition';
+                    card.title = `${item.title}${item.year ? ' (' + item.year + ')' : ''} — ${item.source}`;
+
+                    const img = document.createElement('img');
+                    img.src = item.posterUrl;
+                    img.alt = item.title;
+                    img.className = 'w-full aspect-[2/3] object-cover object-top bg-[#0d0e12]';
+                    img.onerror = () => { card.remove(); };
+
+                    const cap = document.createElement('div');
+                    cap.className = 'p-1.5 text-[10px] font-mono-retro text-[#8b92a5] group-hover:text-white truncate';
+                    cap.textContent = item.year ? `${item.title} (${item.year})` : item.title;
+
+                    card.appendChild(img);
+                    card.appendChild(cap);
+
+                    card.addEventListener('click', () => {
+                        urlInput.value = item.posterUrl;
+                        if (item.year && yearInput && !yearInput.value) {
+                            yearInput.value = item.year;
+                        }
+                        gridEl.querySelectorAll('button').forEach(b => b.classList.remove('border-[#e8a838]', 'ring-1', 'ring-[#e8a838]'));
+                        card.classList.add('border-[#e8a838]', 'ring-1', 'ring-[#e8a838]');
+                    });
+
+                    gridEl.appendChild(card);
+                }
+            }
+        } catch {
+            msgEl.textContent = 'Ошибка поиска. Можно вставить URL вручную.';
+            msgEl.classList.remove('hidden');
+        } finally {
+            btn.disabled = false;
+            btn.textContent = origText;
+        }
+    });
+})();
+</script>
