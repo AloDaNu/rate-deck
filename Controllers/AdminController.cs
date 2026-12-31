@@ -1,4 +1,5 @@
 using MediaReviewsPortal.Repositories;
+using MediaReviewsPortal.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
@@ -43,6 +44,22 @@ public class AdminController : Controller
     {
         await _userRepo.ToggleActiveAsync(userId);
         TempData["ToastInfo"] = "Статус активности пользователя изменён.";
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ResetPassword(Guid userId, string newPassword)
+    {
+        if (string.IsNullOrEmpty(newPassword) || newPassword.Length < 4)
+        {
+            TempData["ToastError"] = "Новый пароль должен быть не короче 4 символов.";
+            return RedirectToAction(nameof(Index));
+        }
+
+        var hash = PasswordService.HashPassword(newPassword);
+        await _userRepo.UpdatePasswordAsync(userId, hash);
+        TempData["ToastSuccess"] = "Пароль пользователя сброшен.";
         return RedirectToAction(nameof(Index));
     }
 

@@ -1,9 +1,12 @@
 using System.Text.Encodings.Web;
 using System.Text.Unicode;
 using MediaReviewsPortal.Data;
+using MediaReviewsPortal.Infrastructure;
 using MediaReviewsPortal.Repositories;
 using MediaReviewsPortal.Services;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.DataProtection.KeyManagement;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.Extensions.WebEncoders;
 
@@ -60,6 +63,14 @@ builder.Services.AddAuthorization();
 
 builder.Services.AddSingleton<IDbConnectionFactory, DbConnectionFactory>();
 builder.Services.AddSingleton<DatabaseInitializer>();
+builder.Services.AddSingleton<PostgresXmlRepository>();
+builder.Services.AddDataProtection()
+    .SetApplicationName("RateDeck");
+builder.Services.AddOptions<KeyManagementOptions>()
+    .Configure<PostgresXmlRepository>((options, repo) =>
+    {
+        options.XmlRepository = repo;
+    });
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IMediaRepository, MediaRepository>();
 builder.Services.AddScoped<IGroupRepository, GroupRepository>();

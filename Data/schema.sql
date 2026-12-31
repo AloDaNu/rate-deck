@@ -94,3 +94,9 @@ CREATE INDEX IF NOT EXISTS ix_reviews_media_item_id ON reviews (media_item_id);
 CREATE INDEX IF NOT EXISTS ix_reviews_rating ON reviews (rating);
 CREATE INDEX IF NOT EXISTS ix_group_members_user_id ON group_members (user_id);
 CREATE INDEX IF NOT EXISTS ix_group_folders_group_id ON group_folders (group_id);
+
+CREATE TABLE IF NOT EXISTS data_protection_keys (
+    friendly_name TEXT PRIMARY KEY,
+    xml TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

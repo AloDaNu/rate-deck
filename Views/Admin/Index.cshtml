@@ -56,20 +56,30 @@
                                 @(u.IsActive ? "ACTIVE" : "BLOCKED")
                             </span>
                         </td>
-                        <td class="py-3 px-3 text-right space-x-2 font-mono-retro">
-                            <form asp-action="SetRole" method="post" class="inline">
-                                <input type="hidden" name="userId" value="@u.Id" />
-                                <input type="hidden" name="role" value="@(u.Role == "Admin" ? "User" : "Admin")" />
-                                <button type="submit" class="px-2.5 py-1 text-[11px] retro-btn retro-btn-ghost">
-                                    -> @(u.Role == "Admin" ? "User" : "Admin")
-                                </button>
-                            </form>
-                            <form asp-action="ToggleUser" method="post" class="inline">
-                                <input type="hidden" name="userId" value="@u.Id" />
-                                <button type="submit" class="px-2.5 py-1 text-[11px] border @(u.IsActive ? "bg-[#e5484d]/15 text-[#e5484d] border-[#e5484d]/40" : "bg-[#2dd4bf]/15 text-[#2dd4bf] border-[#2dd4bf]/40")">
-                                    @(u.IsActive ? "BLOCK" : "UNBLOCK")
-                                </button>
-                            </form>
+                        <td class="py-3 px-3 text-right font-mono-retro whitespace-nowrap">
+                            <div class="inline-flex items-center gap-2">
+                                <form asp-action="ResetPassword" method="post" class="inline-flex items-center gap-1">
+                                    <input type="hidden" name="userId" value="@u.Id" />
+                                    <input type="password" name="newPassword" required minlength="4" placeholder="Новый пароль"
+                                           class="retro-input px-2 py-1 text-[11px] w-28" />
+                                    <button type="submit" class="px-2 py-1 text-[11px] retro-btn retro-btn-teal">
+                                        RESET
+                                    </button>
+                                </form>
+                                <form asp-action="SetRole" method="post" class="inline">
+                                    <input type="hidden" name="userId" value="@u.Id" />
+                                    <input type="hidden" name="role" value="@(u.Role == "Admin" ? "User" : "Admin")" />
+                                    <button type="submit" class="px-2.5 py-1 text-[11px] retro-btn retro-btn-ghost">
+                                        -> @(u.Role == "Admin" ? "User" : "Admin")
+                                    </button>
+                                </form>
+                                <form asp-action="ToggleUser" method="post" class="inline">
+                                    <input type="hidden" name="userId" value="@u.Id" />
+                                    <button type="submit" class="px-2.5 py-1 text-[11px] border @(u.IsActive ? "bg-[#e5484d]/15 text-[#e5484d] border-[#e5484d]/40" : "bg-[#2dd4bf]/15 text-[#2dd4bf] border-[#2dd4bf]/40")">
+                                        @(u.IsActive ? "BLOCK" : "UNBLOCK")
+                                    </button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                 }
