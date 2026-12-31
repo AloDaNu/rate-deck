@@ -121,9 +121,10 @@ public class MediaController : Controller
             return View(model);
         }
 
+        model.PosterUrl = SanitizePosterUrl(model.PosterUrl);
         if (string.IsNullOrWhiteSpace(model.PosterUrl) && !string.IsNullOrWhiteSpace(model.Title))
         {
-            model.PosterUrl = await _posterLookup.FindFirstPosterUrlAsync(model.Title, model.MediaType);
+            model.PosterUrl = SanitizePosterUrl(await _posterLookup.FindFirstPosterUrlAsync(model.Title, model.MediaType));
         }
 
         var userId = User.GetUserId()!.Value;
@@ -155,6 +156,7 @@ public class MediaController : Controller
             return View(model);
         }
 
+        model.PosterUrl = SanitizePosterUrl(model.PosterUrl);
         var userId = User.GetUserId()!.Value;
         var isAdmin = User.IsInRole("Admin");
         var ok = await _mediaRepo.UpdateMediaAndReviewAsync(model, userId, isAdmin);
@@ -198,5 +200,15 @@ public class MediaController : Controller
         await _mediaRepo.DeleteReviewAsync(reviewId, userId, isAdmin);
         TempData["ToastInfo"] = "Рецензия удалена.";
         return RedirectToAction(nameof(Details), new { id = mediaItemId });
+    }
+
+    private static string? SanitizePosterUrl(string? url)
+    {
+        if (string.IsNullOrWhiteSpace(url)) return null;
+        var trimmed = url.Trim();
+        return Uri.TryCreate(trimmed, UriKind.Absolute, out var uri) &&
+               (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps)
+            ? trimmed
+            : null;
     }
 }
