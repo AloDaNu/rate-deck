@@ -130,10 +130,100 @@
 }
 else
 {
-    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+    <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
         @foreach (var item in Model.Items)
         {
             @await Html.PartialAsync("_MediaCard", item)
         }
     </div>
+
+    <div id="catalogSentinel" class="mt-8 text-center">
+        <p id="catalogProgress" class="text-[11px] font-mono-retro text-[#8b92a5] mb-3">
+            ПОКАЗАНО <span id="catalogShown">@Model.Items.Count</span> ИЗ @Model.TotalCount
+        </p>
+        @if (Model.HasMore)
+        {
+            <button type="button" id="loadMoreBtn"
+                    class="px-5 py-2 text-xs retro-btn retro-btn-ghost">
+                ЗАГРУЗИТЬ ЕЩЁ
+            </button>
+        }
+    </div>
+
+    @section Scripts {
+    <script>
+    (() => {
+        const grid = document.getElementById('catalogGrid');
+        const sentinel = document.getElementById('catalogSentinel');
+        const shownEl = document.getElementById('catalogShown');
+        const btn = document.getElementById('loadMoreBtn');
+        if (!grid || !sentinel) return;
+
+        let page = 1;
+        let hasMore = @(Model.HasMore ? "true" : "false");
+        let loading = false;
+
+        const baseParams = new URLSearchParams({
+            type: '@Model.MediaType',
+            search: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Search ?? "")),
+            genre: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.SelectedGenre ?? "")),
+            rating: '@(Model.SelectedRating?.ToString() ?? "")',
+            origin: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.SelectedOrigin ?? "")),
+            platform: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.SelectedPlatform ?? "")),
+            author: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.SelectedAuthor ?? "")),
+            sortBy: @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.SortBy ?? "date_desc"))
+        });
+
+        async function loadNext() {
+            if (!hasMore || loading) return;
+            loading = true;
+            if (btn) {
+                btn.disabled = true;
+                btn.textContent = 'ЗАГРУЗКА...';
+            }
+
+            try {
+                const params = new URLSearchParams(baseParams);
+                params.set('page', String(page + 1));
+                const resp = await fetch(`/Media/CatalogPage?${params.toString()}`);
+                if (!resp.ok) throw new Error('HTTP ' + resp.status);
+
+                const html = await resp.text();
+                hasMore = resp.headers.get('X-Has-More') === 'true';
+                page += 1;
+
+                if (html.trim()) {
+                    grid.insertAdjacentHTML('beforeend', html);
+                    if (shownEl) shownEl.textContent = String(grid.children.length);
+                }
+
+                if (!hasMore && btn) {
+                    btn.remove();
+                } else if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = 'ЗАГРУЗИТЬ ЕЩЁ';
+                }
+            } catch {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.textContent = 'ПОВТОРИТЬ';
+                }
+            } finally {
+                loading = false;
+            }
+        }
+
+        if (btn) btn.addEventListener('click', loadNext);
+
+        if ('IntersectionObserver' in window && hasMore) {
+            const observer = new IntersectionObserver(entries => {
+                if (entries.some(e => e.isIntersecting) && hasMore) {
+                    loadNext();
+                }
+            }, { rootMargin: '180px' });
+            observer.observe(sentinel);
+        }
+    })();
+    </script>
+    }
 }

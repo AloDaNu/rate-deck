@@ -51,6 +51,31 @@ public class MediaController : Controller
         return View("Catalog", vm);
     }
 
+    private const int CatalogPageSize = 12;
+
+    [HttpGet]
+    public async Task<IActionResult> CatalogPage(
+        string type = "Movie",
+        int page = 2,
+        string? search = null,
+        string? genre = null,
+        int? rating = null,
+        string? origin = null,
+        string? platform = null,
+        string? author = null,
+        string sortBy = "date_desc")
+    {
+        var normalizedType = type.Equals("Game", StringComparison.OrdinalIgnoreCase) ? "Game" : "Movie";
+        if (page < 1) page = 1;
+        var userId = User.GetUserId();
+        var items = await _mediaRepo.GetCatalogAsync(normalizedType, userId, genre, rating, origin, platform, author, search, sortBy);
+        var batch = items.Skip((page - 1) * CatalogPageSize).Take(CatalogPageSize).ToList();
+        var hasMore = items.Count > page * CatalogPageSize;
+        Response.Headers["X-Has-More"] = hasMore ? "true" : "false";
+        Response.Headers["X-Total-Count"] = items.Count.ToString();
+        return PartialView("_MediaCardsBatch", batch);
+    }
+
     private async Task<CatalogViewModel> BuildCatalogViewModel(
         string mediaType,
         string? search,
@@ -76,10 +101,12 @@ public class MediaController : Controller
             SelectedPlatform = platform,
             SelectedAuthor = author,
             SortBy = sortBy,
-            Items = items,
+            Items = items.Take(CatalogPageSize).ToList(),
             AvailableGenres = genres,
             AvailableAuthors = authors,
             TotalCount = items.Count,
+            PageSize = CatalogPageSize,
+            HasMore = items.Count > CatalogPageSize,
             CatalogAverageRating = items.Count > 0 ? Math.Round(items.Average(x => x.AverageRating), 1) : 0
         };
     }

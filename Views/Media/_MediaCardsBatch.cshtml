@@ -1,0 +1,5 @@
+@model IEnumerable<MediaReviewsPortal.Models.MediaCardViewModel>
+@foreach (var item in Model)
+{
+    @await Html.PartialAsync("_MediaCard", item)
+}

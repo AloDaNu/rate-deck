@@ -73,6 +73,8 @@ public class CatalogViewModel
     public List<string> AvailableAuthors { get; set; } = [];
     public double CatalogAverageRating { get; set; }
     public int TotalCount { get; set; }
+    public int PageSize { get; set; } = 12;
+    public bool HasMore { get; set; }
 }
 
 public class MediaDetailsViewModel
