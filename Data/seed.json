@@ -1,0 +1,852 @@
+{
+  "movies": [
+    {
+      "id": "02Yl0n2X9XTcwkLTEphH",
+      "title": "Джентельмены",
+      "origin": "Не русский",
+      "genres": [
+        "Комедия",
+        "Боевик"
+      ],
+      "rating": 10,
+      "review": "Лучше пока ничего не видел. Чеховский ружья просто нечто.",
+      "watcher": "Егор",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/ru/thumb/c/c1/Джентльмены.jpg/500px-Джентльмены.jpg",
+      "createdAt": "2026-06-12T15:20:28.894Z"
+    },
+    {
+      "id": "0Ae6L3xG5HYJvhLxomdk",
+      "title": "НОВАЯ ТЕЩА 2026",
+      "origin": "Русский",
+      "genres": [
+        "Комедия"
+      ],
+      "rating": 1,
+      "review": "ЕГОР ПОСМОТРЕЛ 5 МИНУТ: ЭТО БЛЯТЬ ТОТ ЖЕ ФИЛЬМ ЧТО И ТЕЩА ТОЛЬКО С БУРУНОВЫМ. ТОЖЕ ПЛОХАЯ ТЕЩА. ТОЖЕ ОБМЕН ТЕЛАМИ. ТАКОЙ ЖЕ СМЫСЛ. НИЧЕГО НОВОГО КРОМЕ БУРУНОВА",
+      "watcher": "Егор",
+      "posterUrl": "https://avatars.mds.yandex.net/i?id=ba27970ce70ea3ab55fb5e62fb40a7ab87e18f27-4316581-images-thumbs&n=13",
+      "createdAt": "2026-06-12T15:06:37.919Z"
+    },
+    {
+      "id": "55t5eLjjXV5ZPfGGpCQz",
+      "title": "K-POP DEMON HUNTERS",
+      "origin": "Не русский",
+      "genres": [
+        "Мультфильм"
+      ],
+      "rating": 6,
+      "review": "Я не знаю как это смотреть в русской озвучке. Типа корейский Кей поп переведенный на русский это отвратно. В кинотеатре явно смотрелось бы лучше. Я бы фиолетовенькой туда сюда... Послушал песни в оригинале. ситуация такая же как и с майнкрафтом. Короче реально Русс озвучка портит все. А в оригинале смотреть ебал. Так то примитивный сюжет, ничего нового. Графон да крутой. В общем. Мультфильм или для кейпоп девочек или для соевых. Но фиолетовенькой я бы.... Ещё кот тупой крутой",
+      "watcher": "Егор",
+      "posterUrl": "https://avatars.mds.yandex.net/i?id=f183fb8ea66572738ee03b16ed06d398ef12a135-5150736-images-thumbs&n=13",
+      "createdAt": "2026-06-12T15:18:30.471Z"
+    },
+    {
+      "id": "6kqOYDyE2k6DCjU2vaGg",
+      "title": "Kpop охотницы на демонов",
+      "origin": "Не русский",
+      "genres": [
+        "Фантастика",
+        "Мультфильм",
+        "Комедия"
+      ],
+      "rating": 7,
+      "review": "я начал это смотреть только потому что вспомнил кто такие сони пиктурес аниматион и что они сделали анимационного человека паука, плюс название такое уебское что захотелось посмотреть и плюс то что в прошлом году у меня в шортсах невероятный хайп этого был. Так вот оценка бля ну я ахуел типо просто вау.  У меня такие мурашки от кринжа были я стопал каждые полминуты, но то как нарисован и анимирован этот мульт это просто пиздец. Каждый кадр на обои. Песни тут НЕПЛОХИЕ даже прям вот НЕПЛОХИЕ. Вот, сюжет не угадывается особо с полоборота, культура кореи и всего такого пиздец прикольно показана, за главными героинями интересно следить. Абсолютно стоит просмотра",
+      "watcher": "Леха",
+      "posterUrl": "https://avatars.mds.yandex.net/get-kinopoisk-image/10592371/4eaa527e-c0e0-4fba-9a4d-a8dde6f5fc91/600x900",
+      "createdAt": "2026-06-13T21:03:22.959Z"
+    },
+    {
+      "id": "8apPAZGf0NlLMBLiDSWV",
+      "title": "Игра на понижение",
+      "origin": "Не русский",
+      "genres": [],
+      "rating": 10,
+      "review": "бесшансово вообще. Настолько правдоподобное погружение в мир пиджаков и больших денег я вахуе. Фидбм про обвал на вол стрит в 2008 и это ахуенно. Во первых актеры. Это просто феноменально. Собрать в одном месте настолько звездных людей, которые еще и отыграли каждую свою роль на 101% это жестко. Да, это по факту реальная история, допускающая некоторые отступления(1-2 и о них прям говорится в фильме), но настолько живо, бережно и эмоционально ее преподнести.... я в шоке. Не обходится и без множества шуток и микроприколов на тему от режиссера, который раскручивает по началу очень странную и несуразную в некоторых моментах завязку в глобальный пиздец. Советую 1000 это вообще маст си. Еле сдержал слезу в моменте. А и музыка крутая в фильме появляется.",
+      "watcher": "Леха",
+      "posterUrl": "https://m.media-amazon.com/images/I/81fR2Infl5L._AC_UF1000,1000_QL80_.jpg",
+      "createdAt": "2026-06-13T21:00:38.245Z"
+    },
+    {
+      "id": "8hWrBfYraYGgg33UUXuv",
+      "title": "война миров.",
+      "origin": "Не русский",
+      "genres": [
+        "Ужасы",
+        "Фантастика"
+      ],
+      "rating": 0,
+      "review": ":я уверен, это пародия на взломать блогеров. 100%. это настолько же плохо. это настолько же тупой сюжет. это настолько же я не знаю. единственная, мне кажется, это очень политическая х****, потому что. ну, тут темка такая нормальная и, скорее всего, тут что-то типа антиутопии, которая нас ожидает. с нейрослопами. не знаю, хз. чтобы это было прям совсем плохо на оценке 2 и 1, но, наверное, нет, потому что ну бывает гораздо хуже. то есть все не настолько плохо. но графика похожа на взломать блогеров будем честны",
+      "watcher": "Егор",
+      "posterUrl": "https://en-images-s.kinorium.com/movie/1080/2621928.jpg?1754312308",
+      "createdAt": "2026-06-12T15:01:26.192Z"
+    },
+    {
+      "id": "9UVxH0Urr8IdXDYfelhJ",
+      "title": "КОЛБАСА",
+      "origin": "Русский",
+      "genres": [
+        "Комедия"
+      ],
+      "rating": 2,
+      "review": "НУ И ЭТО КАКОЕ ТО НЕПОНЯТНОЕ ЧУДОВИЩЕ А НЕ ФИЛЬМ. не он не ужасный даже смешные шутки есть и харизма якута немного(даже не лучшего якута на эту роль взяли). Сюжет уебанский опять что я видел тыщу раз, все угадывается сразу НО типо буквально в начале фильма кое что показывают и замолкают НА 2 ТРЕТИ ФИЛЬМА и ты думаешь не ну стрельнет же или нет И ВОТ ФИЛЬМ РАСКАЧИВАЛСЯ БОЛЬШЕ ПОЛОВИНЫ ХРОНОМЕТРАЖА ЧТОБЫ ЗАКОНЧИТЬСЯ МАКСИМАЛЬНО СКОМКАНО блять я вахуе главный твист унылое говно говна даже в плане постановки хотя фильм снят заебись цвета приятные локации пойдет. это пиздец я разочарован 2.5/10 Нагиев не вывез его позвали буквально на 2 с половиной сцены сцены хоть и одна из них ХОРОШАЯ БЫ БЫЛА ЕСЛИ БЫ НЕ СЮЖЕТ УЕБАНСКИЙ ПОЭТОМУ В СОВОКУПНОСТИ ОДНУ ИЗ ЛУЧШИХ СЦЕН ДЕЛИТ НА НОЛЬ ОБЩЕЕ ПОВЕСТВОВАНИЕ",
+      "watcher": "Леха",
+      "posterUrl": "https://ru-images-s.kinorium.com/movie/1080/11425140.jpg?1773073215",
+      "createdAt": "2026-06-12T15:07:55.219Z"
+    },
+    {
+      "id": "9ftZmwfWlTYIWI5LJEnc",
+      "title": "ТЕЩА 2023",
+      "origin": "Русский",
+      "genres": [
+        "Комедия"
+      ],
+      "rating": 5,
+      "review": "Вполне нормальный фильм но начало очень не очень. какие то лишние бесполезные сцены. Хз. Даже улыбнуло от абсурдности. Смысл произведения есть и он хороший. НО ИСПОЛЬЗОВАТЬ ОБМЕН ТЕЛАМИ В 2023 ГОДУ ЭТО ПИЗДЕЦ.",
+      "watcher": "Егор",
+      "posterUrl": "https://avatars.mds.yandex.net/i?id=52c37b90155472ef199286abd44a53b9_l-4352956-images-thumbs&n=13",
+      "createdAt": "2026-06-12T15:05:35.057Z"
+    },
+    {
+      "id": "BGsZdYhpb6vps4mapTi7",
+      "title": "30. DUMB AND DUMBER",
+      "origin": "Не русский",
+      "genres": [
+        "Комедия"
+      ],
+      "rating": 8,
+      "review": "Ну это дикая штучка на самом деле. Мозг съедает дико. шутки на высшем - низшем уровне",
+      "watcher": "Егор",
+      "posterUrl": "https://m.media-amazon.com/images/M/MV5BNGQxZDA1MmMtYWQ1Ni00NTJmLTljMjgtZWVmODllODVhMzgyXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+      "createdAt": "2026-06-12T15:09:29.384Z"
+    },
+    {
+      "id": "C85vadNxgTkHfxBH7zTh",
+      "title": "Майкл",
+      "origin": "Не русский",
+      "genres": [
+        "Драма",
+        "Документальный"
+      ],
+      "rating": 8,
+      "review": "просто пиздатый очень круто снятый фильм развлекалово про майкла джексона. Все актеры ахуенно сыграли и очень круто снято все реально. Деньги прям на экране видны. Майкл красава",
+      "watcher": "Леха",
+      "posterUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2v12lTBtmkh-WA43qhCreArLRjfGIBJKIp1WTEraRYg&s=10",
+      "createdAt": "2026-07-16T06:47:58.980Z"
+    },
+    {
+      "id": "Gc6V4ZodmYGqQgjP4QRA",
+      "title": "ТРОЯ",
+      "origin": "Не русский",
+      "genres": [
+        "Боевик"
+      ],
+      "rating": 7,
+      "review": "я бы не назвал это фильмом эпохой, но игра актеров ебанутая, берд питт ахуенный, историчность на высочайшем уровне, но, ощущается внатуре перезатянуто, первая половина фильма сильно проседает по сравнению со второй. Не в допустимом плане, а прям невероятно сильно.",
+      "watcher": "Леха",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/ru/0/07/Troy-poster.jpg",
+      "createdAt": "2026-06-13T20:44:36.644Z"
+    },
+    {
+      "id": "Gz3lQEq5NMgsmmCSONwZ",
+      "title": "kukaracha 3d",
+      "origin": "Русский",
+      "genres": [
+        "Мультфильм",
+        "Рофл"
+      ],
+      "rating": 0,
+      "review": "\"ЕГОР ЕЩЕ КАК БЛЯТЬ ПОСМОТРЕЛ 2 РАЗА ДАЖЕ. Итак. ЕБАНАЯ КУКАРАЧА 3Д. ЭТО ПРОСТО КАКОЙ ТО ПИЗДЕЦ. Я ПРОСТО В АХУЕ НАСКОЛЬКО ЭТО ПЛОХО. ГРАФОН НА УРОВНЕ НИЖЕ ЧЕМ БОГАТЫРЯТА. СЮЖЕТ ЭТО ПРОСТО ДЕРЬМИЩЕ. БУКВАЛЬНО 8 СЮЖЕТНЫХ ЛИНИЙ НИ ОДНА НОРМАЛЬНО НЕ ЗАКОНЧИЛАСЬ. ДИАЛОГИ ТАРАНТИНОВСКТЕ. БУКВАЛЬНО КАЖДЫЙ КАДР РЕЖЕТ ГЛАЗА. ТЮРЕМНЫЙ ЖАРГОН ПОШЛЫЕ ШУТКИ УНИЖЕНИЕ ЖЕНЩИН ВСЕ В ФИЛЬМЕ 0+. Я НЕ ЗНАЮ КАК ЭТО МОЖНО БЫЛО СОТВОРИТЬ. ЕБАНЫЙ 3Д РЕЖИМ ДОБИЛ МЕНЯ. Я ПОСМОТРЕЛ 2 КУКАРАЧИ. 2 ЕБАНЫЕ КУКАРАЧИ. САМЫЙ ЛУЧШИЙ МОМЕНТ В ФИЛЬМЕ ЭТО ТИТРЫ БЛЯТЬ. ПЕРВАЯ ПОЛОВИНА ФИЛЬМА ЭТО ГОЛУБИ ПРОТИВ ТАРАКАНОВ ВТОРАЯ ЭТО ТАРАКАНЫ ПРОТИВ ТАРАКАНОВ. ВЫСМЕИВАНИЕ ТЕАТРА СО СТОРОНЫ КУКАРАЧИ 3Д АБСОЛЮТНО ОПРАВДАНО. КУКАРАЧА ЗАЯВЛЯЕТ ЧТО ТЕАТРУ НЕ ХВАТАЕТ ДЕНЕГ НА ГРАФИКУ. ЭТО ПРОСТО Я НЕ ЗНАЮ\nМИМИКА ЛИЦ ГЕРОЕВ ЭТО ГЕРОИНОВАЯ КАША. В ГЛАВНЫХ РОЛЯХ РЕАЛЬНО ТАРАКАН НАРКОМАН КОТОРОГО ВСТАВЛЯЕТ ОТ ТОКА, ГЛАВНЫЙ ТАРАКАН ФРАНЦУЗ, ТАРАКАН ДОНАТЕЛЛО ТИПО УМНЫЙ И КРЫСА СПЛИНТЕР . ЗАДИРА БОБ МАЖОР ОТЪЕБАН В КОНЦЕ ВСЕ ПО КАНОНАМ. ОЦЕНКА 1.2 ПОЛНОСТЬЮ ЗАСЛУЖЕНА. В ЭТОМ ФИЛЬМЕ НЕТ НИЧЕГО НА ЧТО СТОИЛО БЫ ПОСМОТРЕТЬ. БУКВАЛЬНО БЛЯТЬ НИЧЕГО НИ СЮЖЕТА НИ ПЕРСОНАЖЕЙ НИХУЯ. Я ПОТРАТИЛ ЧАС 14 МИНУТ СВОЕЙ ЖИЗНИ В БОЛЬШУЮ И ОГРОМНУЮ ПИЗДУ.",
+      "watcher": "Егор",
+      "posterUrl": "https://avatars.mds.yandex.net/get-kinopoisk-image/1900788/696fb6c6-e892-42ad-9c5f-00df2e817844/1920x",
+      "createdAt": "2026-06-12T14:46:42.184Z"
+    },
+    {
+      "id": "HPHApf51Mz3U8hkUKPg5",
+      "title": "Александр",
+      "origin": "Не русский",
+      "genres": [
+        "Боевик"
+      ],
+      "rating": 4,
+      "review": "точно хуже трои, ну типо я хз, фильм очень мутным ощущается, самое пиздатое в нем это декорации и ощущение той эпохи и охуенных полководцев. Так то сюжет норм и прикольные повороты есть но я ебал как то прям не по русски сука сняли это всё. Фильм как будто хочет одно сказать но драму рассасывает так что нихуя путного не выходит, актеры кайф, анджелина джоли тварь змея не нравится она мне.",
+      "watcher": "Леха",
+      "posterUrl": "data:image/jpeg;base64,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",
+      "createdAt": "2026-06-13T20:59:30.778Z"
+    },
+    {
+      "id": "Hpp1glSImHM0RV00V0vD",
+      "title": "Naked Gun",
+      "origin": "Не русский",
+      "genres": [
+        "Комедия"
+      ],
+      "rating": 6,
+      "review": "Бля ну это слишком старый фильм. Юмор очень легкий нет американского Лора тяжелого. Желание посмотреть оставшиеся части есть, но не настолько сильное",
+      "watcher": "Егор",
+      "posterUrl": "http://images-s.kinorium.com/movie/poster/87713/w1500_50399749.jpg",
+      "createdAt": "2026-06-12T15:11:23.259Z"
+    },
+    {
+      "id": "LFmTbEY7TiycIzPzUU44",
+      "title": "SHOGUN",
+      "origin": "Не русский",
+      "genres": [
+        "Драма",
+        "Триллер"
+      ],
+      "rating": 10,
+      "review": "Сериал, 1 сезон, 10 серий по часу невероятно красивой японии. Это игра престолов в Японии. Антураж я вахуе стратки главного узкоглазого ЭТО ВООБЩЕ ВЫПАСТЬ МОЖНО. Насколько хорошо тут переданная культура востока вообще целый день рассказывать можно. Кароче сценарий кайф и маст си",
+      "watcher": "Леха",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/ru/thumb/c/c9/Shogun_2024_poster.jpg/960px-Shogun_2024_poster.jpg",
+      "createdAt": "2026-06-14T09:00:58.247Z"
+    },
+    {
+      "id": "TegTL345sa72lIR4ONzj",
+      "title": "я, снова я и Ирэн",
+      "origin": "Не русский",
+      "genres": [
+        "Комедия"
+      ],
+      "rating": 7,
+      "review": "Ну это конечно не тупой и ещё тупее, но тоже отлично. Все таки Джим Керри легенда.",
+      "watcher": "Егор",
+      "posterUrl": "https://s1.afisha.ru/mediastorage/b3/e2/d940c119fce64571ba8a8e5fe2b3.jpg",
+      "createdAt": "2026-06-12T15:04:23.552Z"
+    },
+    {
+      "id": "YUL9ZGbnpUpVRQ0u4DmH",
+      "title": "мастер и Маргарита 2024",
+      "origin": "Русский",
+      "genres": [
+        "Фантастика",
+        "Драма"
+      ],
+      "rating": 9,
+      "review": "Реально крутяк. Книгу не читал в сравнении хз. постановки крутые, герои крутые, экшеново, завораживает, смотрится мега легко, хотя фильм не маленький. Советую!",
+      "watcher": "Егор",
+      "posterUrl": "http://mtsby.server-img.lfstrm.tv/images/archive-images/media/41/28/4128cbef0138af81a4ab5bf0d581a2f7",
+      "createdAt": "2026-06-12T14:52:25.571Z"
+    },
+    {
+      "id": "YdapavXNuKGaV4P0YMjF",
+      "title": "трансформеры",
+      "origin": "Не русский",
+      "genres": [
+        "Боевик",
+        "Фантастика"
+      ],
+      "rating": 7,
+      "review": "Ахуенно. красиво. интересно. экшеново",
+      "watcher": "Егор",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/ru/2/25/Transformers_Poster2rus.jpg",
+      "createdAt": "2026-06-12T14:55:36.382Z"
+    },
+    {
+      "id": "Z5HNCGCeDYjBj9bcwrqh",
+      "title": "уволить жору",
+      "origin": "Русский",
+      "genres": [
+        "Комедия"
+      ],
+      "rating": 8,
+      "review": "Честно смотрел максимально предвзято, ожидал полного говна. Но как же я ошибался. Один из лучших российских фильмов за последнее время. Возможно первопричиной такого заявления является то что фильм 18+. Неплохие шутки для российской аудитории. Отличный для русского кинематографа сюжет. Самое главное что не тянули кота за яйца, нет возвращения к одному тому же. все отыграли свои роли просто прекрасно. - за смятую концовку, ну хз она угадывается спустя 15 минут фильм, но все равно смята. - за яну Кошкину которую позвали сниматься. А так бомбовая вещь мне зашло реально. Даже мозги не высохли. Кстати мораль очень интересная не встречал такой в российских фильмах. Если бы это был фильм не с галустяном, то можно было бы даже подумать насчет этого, но а так принять как факт",
+      "watcher": "Егор",
+      "posterUrl": "https://ru-images-s.kinorium.com/movie/1080/9867285.jpg?1775315893",
+      "createdAt": "2026-06-12T14:47:41.582Z"
+    },
+    {
+      "id": "b9tRfGFT2t1h0OUhTL6H",
+      "title": "50 оттенков серого",
+      "origin": "Не русский",
+      "genres": [
+        "Драма"
+      ],
+      "rating": 6,
+      "review": "не понял: я не понял, про что этот фильм возможно про то, как влияют детские травмы, определённо смотрится легко, но непонятно зачем-то ли дрочить, то ли плакать. непонятно. хз. но определённо не заслуживает номинации самый худший фильм.но проглядывается фирменный клишированный герой-это богатый миллиардер психопат пу-пу-пу. как ещё в 10 фильмах примерно которые я смотрел?",
+      "watcher": "Егор",
+      "posterUrl": "https://static.okko.tv/images/v4/1b5cf2a2-3407-43c6-91a1-cea18a584e0c",
+      "createdAt": "2026-06-12T15:02:54.293Z"
+    },
+    {
+      "id": "eROW7UB1QgomYdeoIyb7",
+      "title": "11 друзей Оушена",
+      "origin": "Не русский",
+      "genres": [
+        "Комедия",
+        "Триллер"
+      ],
+      "rating": 8,
+      "review": "фильм прикольный, экшончик присутствует. вечерком самое то",
+      "watcher": "Сидоров 67",
+      "posterUrl": "http://images-s.kinorium.com/movie/poster/195377/w1500_3470436.jpg",
+      "createdAt": "2026-06-12T15:59:08.064Z"
+    },
+    {
+      "id": "eXQYexGIFCej5pmep5SM",
+      "title": "Moneyball",
+      "origin": "Не русский",
+      "genres": [
+        "Документальный",
+        "Драма"
+      ],
+      "rating": 9,
+      "review": "бейсбол ебать хуйня но какой то кайф оппенгеймера тут и очень напряженно и пережевательно наблюдать за персонажем питта он крутой мужик, и я еще вахуе от самой истории и приколов именно на уровне персонажей, кино про спорт воооюще по духу не близкое к другим подобным фильмам",
+      "watcher": "Леха",
+      "posterUrl": "https://resizing.flixster.com/-XZAfHZM39UwaGJIFWKAE8fS0ak=/v3/t/assets/p8417791_p_v10_ag.jpg",
+      "createdAt": "2026-06-13T20:32:34.014Z"
+    },
+    {
+      "id": "fBJDP48jerkp63x03mEg",
+      "title": "DUMB AND DUMBER 2",
+      "origin": "Не русский",
+      "genres": [
+        "Комедия"
+      ],
+      "rating": 9,
+      "review": "Грубо говоря повтор 1 части но по-новому. Теже яйца только в профиль, но лучше. Особенно концовка просто огонь.",
+      "watcher": "Егор",
+      "posterUrl": "https://static.okko.tv/images/v4/abfb5dc3-242a-47ee-bd33-3acd59008325",
+      "createdAt": "2026-06-12T15:10:10.034Z"
+    },
+    {
+      "id": "fizYyQGjVMAv31Gl4vuu",
+      "title": "Rush hour 2",
+      "origin": "Не русский",
+      "genres": [
+        "Боевик",
+        "Комедия"
+      ],
+      "rating": 8,
+      "review": "отличный легенький боевичок с ахуенно харизматичными актерами на главных ролях. Шутки крутые, фирменная хореография Джеки чана до сих пор смотрится заебись, Крис Такер ахуенный мужик",
+      "watcher": "Леха",
+      "posterUrl": "https://m.media-amazon.com/images/M/MV5BMGM0OTM4NGYtYzkzMC00OGZmLWEwZTItOTg4ZTdkYTIxOTc0XkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+      "createdAt": "2026-06-19T09:53:41.802Z"
+    },
+    {
+      "id": "gbtiAlIeYzpPlmcmSnNz",
+      "title": "RUSH HOUR 1",
+      "origin": "Не русский",
+      "genres": [
+        "Боевик",
+        "Комедия"
+      ],
+      "rating": 5,
+      "review": "Хз, ни туда ни сюда. Желания посмотреть ещё 2 части нету вообще. типичный фильмец тех лет, ничем не отличается кроме актеров популярных. не затянуло. 5/10 чистый средняк",
+      "watcher": "Егор",
+      "posterUrl": "https://media.myshows.me/movies/normal/f/5f/f5f34fbc714e65cc7c0e83077fe1885f.jpg",
+      "createdAt": "2026-06-12T15:16:44.526Z"
+    },
+    {
+      "id": "iApWq1tSPuEUqbsfOr34",
+      "title": "Живая сталь",
+      "origin": "Не русский",
+      "genres": [
+        "Боевик",
+        "Фантастика"
+      ],
+      "rating": 10,
+      "review": "Фильм детства, пересматривался и будет пересматриваться 100 раз. Каждый раз как первый шедевр на все времена. Хью Джекман легенда.",
+      "watcher": "Леха",
+      "posterUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReIQLNsqC8DycRDPRB-ylFEueGzFAwpXyF_fb_u2L8B5K-44Mlvhl7yTTarj-72D06MoRS&s=10",
+      "createdAt": "2026-06-13T20:30:07.818Z"
+    },
+    {
+      "id": "jHsWwRESOGTst89tgDCu",
+      "title": "Во все тяжкие",
+      "origin": "Не русский",
+      "genres": [
+        "Драма",
+        "Триллер"
+      ],
+      "rating": 10,
+      "review": "Лучшее, что я видел. Скайлер главный антагонист сериала, очевидно.",
+      "watcher": "Егор42",
+      "posterUrl": "https://ru-images-s.kinorium.com/movie/1080/400796.jpg?1742796072",
+      "createdAt": "2026-06-13T10:43:45.507Z"
+    },
+    {
+      "id": "kbxP4jGQPwOkkxZpFRBr",
+      "title": "груз 200.",
+      "origin": "Русский",
+      "genres": [
+        "Ужасы",
+        "Документальный"
+      ],
+      "rating": 5,
+      "review": "Пиздец. Явно не надо было смотреть в пол 1. Не знаю советую или нет. потому что фильм показывает что было в те самые времена. Пиздец",
+      "watcher": "Егор",
+      "posterUrl": "https://i.amediateka.tech/resize/1200x628/_stor_/cms/content-contentasset/e/6b/8dff2772a372030386709f2396c47e6b-114070-8a086186038340089f81e57b01ed2b7c.jpg",
+      "createdAt": "2026-06-12T14:53:39.988Z"
+    },
+    {
+      "id": "ngEL18Q6UQzSNVIOt9Zz",
+      "title": "Комментируй это",
+      "origin": "Русский",
+      "genres": [
+        "Комедия",
+        "Драма"
+      ],
+      "rating": 3,
+      "review": "Продолжаю знакомиться с русским кинематографом. и продолжаю удивляться, насколько разные получаются фильмы. Соевая хуйня. Фильм гавно. Комедии 0. Ни шуток про говно ни про секс. Весь сюжет построен на одном твисте. Уволить Жору пизже в раз 10",
+      "watcher": "Егор",
+      "posterUrl": "https://avatars.mds.yandex.net/i?id=9995d597bffc6c792bb37276711e4191_l-5305969-images-thumbs&n=13",
+      "createdAt": "2026-06-12T14:50:44.349Z"
+    },
+    {
+      "id": "s6rM89vdnI5iPF0A3rMJ",
+      "title": "THE WOLF OF WALL STREET",
+      "origin": "Не русский",
+      "genres": [
+        "Комедия"
+      ],
+      "rating": 5,
+      "review": ". Перехайп дерьмо",
+      "watcher": "Егор",
+      "posterUrl": "https://upload.wikimedia.org/wikipedia/ru/7/72/Постер_фильма_«Волк_с_Уолл-стрит».jpg",
+      "createdAt": "2026-06-12T15:12:35.205Z"
+    },
+    {
+      "id": "snmmgLDTf5cNu3OZxTCw",
+      "title": "F1",
+      "origin": "Не русский",
+      "genres": [
+        "Боевик"
+      ],
+      "rating": 7,
+      "review": "наикрепчайше выше среднего",
+      "watcher": "Леха",
+      "posterUrl": "https://m.media-amazon.com/images/M/MV5BNGI0MDI4NjEtOWU3ZS00ODQyLWFhYTgtNGYxM2ZkM2Q2YjE3XkEyXkFqcGc@._V1_QL75_UX190_CR0,0,190,281_.jpg",
+      "createdAt": "2026-06-13T20:46:18.393Z"
+    },
+    {
+      "id": "yiDjubIntCkpj9l1Mj5V",
+      "title": "БЕРЕМЕННЫЙ",
+      "origin": "Русский",
+      "genres": [
+        "Комедия",
+        "Рофл"
+      ],
+      "rating": 0,
+      "review": "Блять это реально дерьмо. Сюжет говно, Батрутдинов гавно, СМЫСЛА ТУТ ЕСТЬ НО БЛЯТЬ, ЧУТЬ ЧУТЬ ОН НЕ НУЖЕН ТУТ. ОН ВООБЩЕ НЕ ВОСПРИНИМАЕТСЯ. Фильм просто говно. В нем нет ничего плохого. Он просто дерьмо. Это не то гавно, которое гавно потому что очень низкие шутки и тд. Это просто даже не смешно. Вот есть фильм, вот он дерьмо, больше о нем нечего сказать. Дерьмо, дерьмо и дерьмо! Хотя я даже представить не могу как такую идею правильно реализоваьь",
+      "watcher": "Егор",
+      "posterUrl": "https://www.kino-teatr.ru/movie/poster/89517/50655.jpg",
+      "createdAt": "2026-06-12T14:48:51.460Z"
+    }
+  ],
+  "games": [
+    {
+      "id": "15RZXjEHm2YnQY9tzssi",
+      "title": "Forager",
+      "platforms": [
+        "PC",
+        "PlayStation",
+        "Xbox",
+        "Switch",
+        "Mobile"
+      ],
+      "genres": [
+        "Приключения",
+        "Симулятор"
+      ],
+      "rating": 8,
+      "review": "Прекрасная расслабляющая игра с интересным началом, но быстро ломается к концу игры. Множество механик, но некоторые абсолютно бесполезные",
+      "player": "Егор",
+      "posterUrl": "https://avatars.mds.yandex.net/i?id=2b955f0ecc24cd078c41a6bbb94f56a6_l-7598369-images-thumbs&n=13",
+      "createdAt": "2026-06-14T10:07:33.084Z"
+    },
+    {
+      "id": "2xNPIyjqbKudEkpSmt95",
+      "title": "Goodbye Deponia (2013)",
+      "platforms": [
+        "PC"
+      ],
+      "genres": [
+        "Приключения",
+        "Головоломка"
+      ],
+      "rating": 3,
+      "review": "Прекрасный квест. Все что есть в прошлых частях тут есть. НО КОНЦОВКА УБИВАЕТ ВСЕ.",
+      "player": "Егор",
+      "posterUrl": "https://ir.ozone.ru/s3/multimedia-1-r/7354598643.jpg",
+      "createdAt": "2026-06-14T10:16:24.643Z"
+    },
+    {
+      "id": "CEJDoIsFdBCfq0UsPFs4",
+      "title": "edna and harvey the breakout",
+      "platforms": [
+        "PC"
+      ],
+      "genres": [
+        "Головоломка",
+        "Приключения"
+      ],
+      "rating": 7,
+      "review": "Добротный квест. Но много вещей до которых догадаться невозможно без гайдов. Спасибо витьку плей.",
+      "player": "Егор",
+      "posterUrl": "https://avatars.mds.yandex.net/i?id=d06ff8bb5dead39079b1913e0812929d_l-5210381-images-thumbs&n=13",
+      "createdAt": "2026-06-14T10:10:08.825Z"
+    },
+    {
+      "id": "FwvWlEWgWVV5QWHnjGmY",
+      "title": "Marvel’s Spider-Man 2",
+      "platforms": [
+        "PC",
+        "PlayStation"
+      ],
+      "genres": [
+        "Экшен"
+      ],
+      "rating": 7,
+      "review": "Прекрасный человек паук. Два персонажа мега круто.",
+      "player": "Егор",
+      "posterUrl": "https://avatars.mds.yandex.net/get-mpic/16444505/2a0000019cb433ab202e832f35e63252f13b/orig",
+      "createdAt": "2026-06-14T10:53:14.234Z"
+    },
+    {
+      "id": "Goku8nIxyAwjUFD7WW6w",
+      "title": "FEMBOY FUTA HOUSE",
+      "platforms": [
+        "PC"
+      ],
+      "genres": [
+        "Симулятор",
+        "Рофл"
+      ],
+      "rating": 5,
+      "review": "Сама идея прекрасная. Но геймплей говно. Пытались пойти в сюжет, тоже не получилось",
+      "player": "Хз Хз",
+      "posterUrl": "https://avatars.mds.yandex.net/i?id=d4d3f7f7205eb8660b0692268f1e5921_sr-4728599-images-thumbs&n=13",
+      "createdAt": "2026-06-14T10:23:43.866Z"
+    },
+    {
+      "id": "IJRe5z1IaiD9icyRGify",
+      "title": "Deponia (2012)",
+      "platforms": [
+        "PC"
+      ],
+      "genres": [
+        "Приключения",
+        "Головоломка"
+      ],
+      "rating": 7,
+      "review": "Добротный квест. Некоторые головоломки используют неожиданные механики, до которых без гайдов не дойти. Как 1 часть вообще отличная. Мега крутые шутки",
+      "player": "ЕГор",
+      "posterUrl": "https://avatars.mds.yandex.net/get-mpic/12301852/2a000001954d35406ff1d7d06f3cee391b9b/orig",
+      "createdAt": "2026-06-14T10:13:44.081Z"
+    },
+    {
+      "id": "K3BO0pAsQvkXgtTNmaVW",
+      "title": "The Legend Of Zelda: Breath of the Wild",
+      "platforms": [
+        "Switch"
+      ],
+      "genres": [
+        "Приключения",
+        "Экшен"
+      ],
+      "rating": 10,
+      "review": "Шедевр на века, дарящий опыт исследования, который не встретить ни в одной другой игре на свете. Безумно красивый и и продуманный в каждом аспекте мир, полная свобода действий. Данная игра в соло продала миллионы экземпляров свича.",
+      "player": "Леха",
+      "posterUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVpegD8sF_HT794vAO5ggkkHsDBj4NYXSVDckSZpDi9rbOTeJKUgRyKhQ4&s=10",
+      "createdAt": "2026-06-15T10:27:45.068Z"
+    },
+    {
+      "id": "MF0shEl6j9hyUzHD8GuL",
+      "title": "spider man 2018",
+      "platforms": [
+        "PC",
+        "PlayStation"
+      ],
+      "genres": [
+        "Экшен"
+      ],
+      "rating": 8,
+      "review": "Лучшая часть из всех человеков пауков от сони. Крутой сюжет веселый геймплей. Наполнение мира только не прям супер крутое.",
+      "player": "Егор",
+      "posterUrl": "https://avatars.mds.yandex.net/get-entity_search/5734168/1276482404/S600xU_2x",
+      "createdAt": "2026-06-14T10:47:59.937Z"
+    },
+    {
+      "id": "UfLubk2JaR8znxiNTsrq",
+      "title": "Factorio",
+      "platforms": [
+        "PC"
+      ],
+      "genres": [
+        "Симулятор"
+      ],
+      "rating": 9,
+      "review": "Заводы! Заводы! Прекрасный симулятор на бесконечно много времени.",
+      "player": "Егор",
+      "posterUrl": "https://images.gog-statics.com/fd1f632099404d13bb4a9c2ce3f1284e92058e00078b28baf5e6858887e5c505.jpg",
+      "createdAt": "2026-06-14T10:20:43.681Z"
+    },
+    {
+      "id": "WeJAZN72ehfAgONNeDDJ",
+      "title": "Hades",
+      "platforms": [
+        "PC",
+        "PlayStation"
+      ],
+      "genres": [
+        "Экшен",
+        "RPG"
+      ],
+      "rating": 9,
+      "review": "Ле классик в мире рогаликов, шедевр с музыкальной и стилевой точки зрения. Дизайн ебанутый. Геймплей немного репетативный НО МЕНЯ НЕ ВОЛНУЕТ потому что лютый кайф. Много оружий и билдов, каждый найдет свое.",
+      "player": "Леха",
+      "posterUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ81F3HdGHuor-1PAo6SQF1S6ol8MhDczaWzCF0lP2osA&s",
+      "createdAt": "2026-06-14T08:43:13.723Z"
+    },
+    {
+      "id": "Z7pFRIFnKGUCulmdEl19",
+      "title": "far cry3",
+      "platforms": [
+        "PC",
+        "PlayStation",
+        "Xbox"
+      ],
+      "genres": [
+        "Экшен"
+      ],
+      "rating": 10,
+      "review": "Любимая игра ever",
+      "player": "Егор",
+      "posterUrl": "https://avatars.mds.yandex.net/get-mpic/20395513/2a0000019d955f607a8fa8b966a43942c92a/orig",
+      "createdAt": "2026-06-13T09:03:11.805Z"
+    },
+    {
+      "id": "cIHA3XicK3fBWODV74uH",
+      "title": "Spider-Man: Miles Morales",
+      "platforms": [
+        "PC",
+        "PlayStation"
+      ],
+      "genres": [
+        "Экшен"
+      ],
+      "rating": 6,
+      "review": "Крутой человек паук негр. Но очень короткая. И сюжет не очень крутой",
+      "player": "Егор",
+      "posterUrl": "https://avatars.mds.yandex.net/get-entity_search/1671503/1276198450/S600xU_2x",
+      "createdAt": "2026-06-14T10:50:30.345Z"
+    },
+    {
+      "id": "e1TeLz7vNJmcYMpXHSOk",
+      "title": "Armored Core VI fires of rubicon",
+      "platforms": [
+        "PC"
+      ],
+      "genres": [
+        "Экшен",
+        "RPG"
+      ],
+      "rating": 8,
+      "review": "Топовая гомза для любителей такого милитари экшона чтобы взрывы и все такое. Быстрый интересный геймплей построенный вокруг невероятного количества комбинаций комплектующих меха поражает возможностями. Построить тут можно чертов абсолютно любого калибра для каждого типа геймплея. Очень круто боссы круто картинка круто атмосфера кайф. Локации разнообразные и их много. Даже можно делать некоторые сюжетные решения кто бы мог подумать вообще крепчайшая 8",
+      "player": "Леха",
+      "posterUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQW6kp2cRxrRRZS56S4jOD6Cu1_HssJ8O78-OVggXuDA&s=10",
+      "createdAt": "2026-07-16T06:45:27.991Z"
+    },
+    {
+      "id": "fUuWl4CA8ZI8LKGutvLB",
+      "title": "Deponia Doomsday (2016)",
+      "platforms": [
+        "PC"
+      ],
+      "genres": [
+        "Приключения",
+        "Головоломка"
+      ],
+      "rating": 10,
+      "review": "Гениальная игра. Создана чтобы поржать над дурочками которым не понравилась 3 часть. Придумать такое продолжение игры это очень хорошо.",
+      "player": "Егор",
+      "posterUrl": "https://cdn1.epicgames.com/spt-assets/f692a5f5e2b042638d49f302e9f3a1c8/deponia-doomsday-offer-1tchf.jpg",
+      "createdAt": "2026-06-14T10:17:44.979Z"
+    },
+    {
+      "id": "iVNnyI9Xme1WABQHuEyG",
+      "title": "Hades II",
+      "platforms": [
+        "PC",
+        "PlayStation"
+      ],
+      "genres": [
+        "Экшен",
+        "RPG"
+      ],
+      "rating": 10,
+      "review": "Hades 1 на максималках, немного потеряли в адском  стиле но очень добавили прям греческий за счет двух разных маршрутов прохождения. Добавили крутые механики в геймплау за счет маны и доп приколов оружий и питомцев. Сами активности и гиммики на локах стали сильно лучше и в разы их стало больше. Кароче эо hades 1 только в ширь и вглубь, но я не могу поставить 10 тк Загрей как гг намного пизже чем Мелиноя",
+      "player": "Леха",
+      "posterUrl": "https://assets.nintendo.com/image/upload/c_fill,w_1200/q_auto:best/f_auto/dpr_2.0/store/software/switch2/70010000105526/4ea19bfcd0c389ee5d02bb0c9bbb562802c40b73eba39e1582ac057ea7f73ad4",
+      "createdAt": "2026-06-14T08:47:54.339Z"
+    },
+    {
+      "id": "in1k8w2uieQE88zfxMYI",
+      "title": "DMC III",
+      "platforms": [
+        "Switch"
+      ],
+      "genres": [
+        "Экшен",
+        "Приключения"
+      ],
+      "rating": 10,
+      "review": "Проходил на свиче, проходил 2 раза, первая кампания на Данте потом на более высокой сложности на Вергилие. Это ебанная классика слешеров, многогранный глубокий игровой процесс и его стиль вводят в такое состояние потока что помешать тебе может только пара не очень задизайненных боссов. А так это просто кладезь мемов Хайпа стиля флекса и пиздатых персонажей. LE CLASSIC",
+      "player": "Леха",
+      "posterUrl": "https://preview.redd.it/about-to-start-dmc-3-platinum-any-tips-v0-9nfuyci7tvl91.jpg?width=1080&crop=smart&auto=webp&s=9fb4215a977cfe4740b638a19cdf47d5ccfa8e7a",
+      "createdAt": "2026-06-14T08:54:22.238Z"
+    },
+    {
+      "id": "jm629mo8ePm4kYcaOhbi",
+      "title": "Genshin Impact",
+      "platforms": [
+        "PC",
+        "PlayStation",
+        "Mobile"
+      ],
+      "genres": [
+        "Приключения"
+      ],
+      "rating": 10,
+      "review": "Вызвало зависимость от больших цифр. Доволен",
+      "player": "Фёдор Сафонов",
+      "posterUrl": "https://avatars.mds.yandex.net/i?id=0f686add4288e8b97e4086c26fddd703aad372d3-5542956-images-thumbs&n=13",
+      "createdAt": "2026-06-13T11:26:49.905Z"
+    },
+    {
+      "id": "kGQciWgEZ3HOphdpk7XU",
+      "title": "The Legend Of Zelda: Tears of the Kingdom",
+      "platforms": [
+        "Switch"
+      ],
+      "genres": [
+        "Приключения",
+        "Экшен"
+      ],
+      "rating": 10,
+      "review": "Если рассматривать первую часть в отрыве от продолжения то ботва - это чистые 10/10 в своё время, но если включать в рассмотрение данный проект, то первая часть просто меркнет в сравнении с тем что разрабы намутили в тотке. Это лучшая игра EVER CREATED",
+      "player": "Леха",
+      "posterUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1-8ikOYkSZzkREu7WNXR4iCgIkQz2pisgxTizOVuq4rNcUXl0lo_YZRUw&s=10",
+      "createdAt": "2026-06-15T10:32:11.204Z"
+    },
+    {
+      "id": "nJcicbW3NORdhnoWFNF9",
+      "title": "Infinity blade 2",
+      "platforms": [
+        "Mobile"
+      ],
+      "genres": [
+        "Экшен",
+        "RPG"
+      ],
+      "rating": 9,
+      "review": "Ахуй, удаленный из аппстора, очень крутая революционная игра для телефонов. Игра детства",
+      "player": "Леха",
+      "posterUrl": "data:image/jpeg;base64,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",
+      "createdAt": "2026-06-12T14:56:15.245Z"
+    },
+    {
+      "id": "nQJqZNVotCCHsfryl5Qp",
+      "title": "Genshin Impact",
+      "platforms": [
+        "PlayStation",
+        "Mobile"
+      ],
+      "genres": [
+        "Приключения",
+        "RPG",
+        "Экшен"
+      ],
+      "rating": 8,
+      "review": "Для меня это мегаприкольный проект был и есть, провел в нем очень много времени, прекрасно понимаю все доены к игре и не отрицаю их  Да это ебанная дача со всеми вытекающими в виде агрессивной монзтизации (которая с течением времени за счет паверкрипа еще больше забывает) и тд. но что у игры не отнять это какой то вот первозданный стиль зач нового времени и персонажи крутые за которых хочется игра пробовать новые пачки и тд. Дрогнул это говнище как раз из за паверкрипа ебучего, раздутых до ебических масштабов лок, которые на моменте сумеру ебанулись совсем, чутка возродились на Натане но потом опять скатились в хуйню. И еще реферативные ивенты тоже заедали. А так это мегарелакс хайп красивск и дроч цифр который здесь очень прикольный.",
+      "player": "Леха",
+      "posterUrl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnXRlPHYmtzuQvFJ5IC_tjZsmWl_h4jJGjTmW2d1yMIw&s=10",
+      "createdAt": "2026-06-14T08:37:51.158Z"
+    },
+    {
+      "id": "qEIgSESYM5iaYZqrynS7",
+      "title": "Cuphead",
+      "platforms": [
+        "PC",
+        "PlayStation",
+        "Xbox",
+        "Switch"
+      ],
+      "genres": [
+        "Платформер",
+        "Приключения",
+        "Экшен"
+      ],
+      "rating": 9,
+      "review": "Прекрасная игра как для 1 так и для игры вдвоем. Все говорят что она сложная, но это фейк. Перепроходил 4 раза и каждый раз с удовольствием.",
+      "player": "Егор",
+      "posterUrl": "https://image.api.playstation.com/vulcan/img/cfn/11307fd0s0uyV-ba4dy5E9qskf6CIntl28sAerYTFbYC7vPUBrfgp7zokliHVbVoJ5ghylOBamo2Q2i5pbEYxQKFnSsiLHaY.png",
+      "createdAt": "2026-06-14T10:04:23.122Z"
+    },
+    {
+      "id": "sVdABzfxOEXeMJ2ASLUR",
+      "title": "Hades",
+      "platforms": [
+        "PC",
+        "PlayStation"
+      ],
+      "genres": [
+        "Экшен",
+        "RPG"
+      ],
+      "rating": 5,
+      "review": "Перехайп игра. Все враги это груши для биться которые пытаются из себя что то строить. Геймплей практически никак не меняется. Игра про нажатие на одну кнопку.",
+      "player": "Егор",
+      "posterUrl": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_Hades.png",
+      "createdAt": "2026-06-14T10:01:03.153Z"
+    },
+    {
+      "id": "suNXgNHs462VjgEqeh8U",
+      "title": "Edna & Harvey: Harvey’s New Eyes",
+      "platforms": [
+        "PC"
+      ],
+      "genres": [
+        "Приключения",
+        "Головоломка"
+      ],
+      "rating": 9,
+      "review": "Намного лучше чем 1 часть. Абсолютно понятная игра без гайдов. Почти идеальный квест",
+      "player": "Егор",
+      "posterUrl": "https://image.api.playstation.com/vulcan/img/cfn/11307eFyaE-x9ceuV4kjFxvrjOWTppga89CykN3O955GqpnQpAUHLI955mghayeyIF2rLbdG0hgBWLpF_N90yemEbSoA3fLR.png",
+      "createdAt": "2026-06-14T10:11:39.203Z"
+    },
+    {
+      "id": "tV4MMmmechIQZRzQYnoJ",
+      "title": "Chaos on Deponia (2012)",
+      "platforms": [
+        "PC"
+      ],
+      "genres": [
+        "Головоломка",
+        "Приключения"
+      ],
+      "rating": 8,
+      "review": "Вторая часть которая превзошла первую. Шутки все еще прекрасные. Игра стала понятнее и логичнее",
+      "player": "Егор",
+      "posterUrl": "https://avatars.mds.yandex.net/get-entity_search/10767883/1177895074/S600xU_2x",
+      "createdAt": "2026-06-14T10:14:58.548Z"
+    },
+    {
+      "id": "zrvax94AENXQliUunFxM",
+      "title": "Рандеву с незнакомкой",
+      "platforms": [
+        "PC"
+      ],
+      "genres": [
+        "Симулятор",
+        "Рофл"
+      ],
+      "rating": 1,
+      "review": "Запустилась на 5 минут. Дальше не пошло. Я уверен это отличная игра. Но нынешние технологии не позволяют ее запустить. На мак бук не пошла короче",
+      "player": "Хз Хз",
+      "posterUrl": "https://images.stopgame.ru/games/logos/7937/randevu_s_neznakomkoj_prikljuchenija_studenta.jpg",
+      "createdAt": "2026-06-14T10:28:42.928Z"
+    }
+  ]
+}

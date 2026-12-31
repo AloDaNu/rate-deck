@@ -1,0 +1,38 @@
+@model MediaReviewsPortal.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Вход";
+}
+
+<div class="max-w-md mx-auto">
+    <div class="retro-panel p-7 border-l-4 border-l-[#e8a838]">
+        <div class="mb-6 border-b border-[#2e323d] pb-4">
+            <p class="text-[11px] font-mono-retro font-bold text-[#e8a838] mb-1">AUTH // LOGIN</p>
+            <h1 class="text-2xl font-bold text-white font-display uppercase">Вход в RateDeck</h1>
+        </div>
+
+        <form asp-action="Login" method="post" class="space-y-4">
+            <input type="hidden" asp-for="ReturnUrl" />
+            <div asp-validation-summary="ModelOnly" class="text-xs text-[#e5484d] bg-[#e5484d]/10 border border-[#e5484d]/40 p-3"></div>
+
+            <div>
+                <label class="block text-[11px] font-mono-retro font-bold text-[#8b92a5] uppercase mb-1.5">ЛОГИН ИЛИ EMAIL</label>
+                <input asp-for="Login" class="retro-input w-full px-3.5 py-2.5 text-sm" placeholder="egor или egor@mediareviews.local" />
+                <span asp-validation-for="Login" class="text-xs text-[#e5484d]"></span>
+            </div>
+
+            <div>
+                <label class="block text-[11px] font-mono-retro font-bold text-[#8b92a5] uppercase mb-1.5">ПАРОЛЬ</label>
+                <input asp-for="Password" type="password" class="retro-input w-full px-3.5 py-2.5 text-sm" placeholder="••••" />
+                <span asp-validation-for="Password" class="text-xs text-[#e5484d]"></span>
+            </div>
+
+            <button type="submit" class="w-full py-2.5 text-xs retro-btn retro-btn-primary">
+                ВОЙТИ
+            </button>
+        </form>
+
+        <p class="text-center text-xs font-mono-retro text-[#8b92a5] mt-6">
+            Нет аккаунта? <a asp-action="Register" class="text-[#e8a838] hover:underline font-bold">РЕГИСТРАЦИЯ</a>
+        </p>
+    </div>
+</div>

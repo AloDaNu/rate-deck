@@ -1,0 +1,139 @@
+@model MediaReviewsPortal.Models.CatalogViewModel
+@{
+    var isMovie = Model.MediaType == "Movie";
+    var actionName = isMovie ? "Movies" : "Games";
+    ViewData["Title"] = isMovie ? "Каталог фильмов" : "Каталог игр";
+}
+
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-b border-[#2e323d] pb-4">
+    <div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-[#eef0f4] font-display uppercase">
+            @(isMovie ? "Каталог фильмов" : "Каталог видеоигр")
+        </h1>
+        <p class="text-xs font-mono-retro text-[#8b92a5] mt-1">
+            ПОЗИЦИЙ: <strong class="text-white">@Model.TotalCount</strong> // СРЕДНЯЯ ОЦЕНКА: <strong class="text-[#e8a838]">@Model.CatalogAverageRating.ToString("0.0")/10</strong>
+        </p>
+    </div>
+
+    <a asp-controller="Media" asp-action="Create" asp-route-type="@Model.MediaType"
+       class="inline-flex items-center gap-2 px-4 py-2.5 text-xs retro-btn @(isMovie ? "retro-btn-primary" : "retro-btn-teal")">
+        + @(isMovie ? "ДОБАВИТЬ ФИЛЬМ" : "ДОБАВИТЬ ИГРУ")
+    </a>
+</div>
+
+<form method="get" asp-controller="Media" asp-action="@actionName"
+      class="retro-panel p-5 mb-8 space-y-4">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+        <div class="md:col-span-5">
+            <input type="text" name="search" value="@Model.Search"
+                   placeholder="Поиск по названию, рецензии или автору..."
+                   class="retro-input w-full px-3.5 py-2.5 text-sm" />
+        </div>
+
+        <div class="md:col-span-2">
+            <select name="author" class="retro-input w-full px-3 py-2.5 text-xs font-mono-retro">
+                <option value="all">ВСЕ АВТОРЫ</option>
+                @foreach (var a in Model.AvailableAuthors)
+                {
+                    <option value="@a" selected="@(Model.SelectedAuthor == a)">@a</option>
+                }
+            </select>
+        </div>
+
+        @if (isMovie)
+        {
+            <div class="md:col-span-2">
+                <select name="origin" class="retro-input w-full px-3 py-2.5 text-xs font-mono-retro">
+                    <option value="all">ВСЕ СТРАНЫ</option>
+                    <option value="Русский" selected="@(Model.SelectedOrigin == "Русский")">RU // Русский</option>
+                    <option value="Не русский" selected="@(Model.SelectedOrigin == "Не русский")">INTL // Зарубежный</option>
+                </select>
+            </div>
+        }
+        else
+        {
+            <div class="md:col-span-2">
+                <select name="platform" class="retro-input w-full px-3 py-2.5 text-xs font-mono-retro">
+                    <option value="all">ПЛАТФОРМЫ</option>
+                    @foreach (var p in new[] { "PC", "PlayStation", "Xbox", "Switch", "Mobile" })
+                    {
+                        <option value="@p" selected="@(Model.SelectedPlatform == p)">@p</option>
+                    }
+                </select>
+            </div>
+        }
+
+        <div class="md:col-span-2">
+            <select name="sortBy" class="retro-input w-full px-3 py-2.5 text-xs font-mono-retro">
+                <option value="date_desc" selected="@(Model.SortBy == "date_desc")">СНАЧАЛА НОВЫЕ</option>
+                <option value="date_asc" selected="@(Model.SortBy == "date_asc")">СНАЧАЛА СТАРЫЕ</option>
+                <option value="rating_desc" selected="@(Model.SortBy == "rating_desc")">ВЫШЕ ОЦЕНКА</option>
+                <option value="rating_asc" selected="@(Model.SortBy == "rating_asc")">НИЖЕ ОЦЕНКА</option>
+                <option value="title_asc" selected="@(Model.SortBy == "title_asc")">АЛФАВИТ (А-Я)</option>
+            </select>
+        </div>
+
+        <div class="md:col-span-1">
+            <button type="submit" class="w-full py-2.5 text-xs retro-btn retro-btn-primary">
+                ОК
+            </button>
+        </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5 pt-3 border-t border-[#2e323d] font-mono-retro">
+        <span class="text-[11px] font-bold text-[#8b92a5] uppercase mr-2">ЖАНР:</span>
+        <a asp-action="@actionName" asp-route-search="@Model.Search" asp-route-rating="@Model.SelectedRating"
+           asp-route-origin="@Model.SelectedOrigin" asp-route-platform="@Model.SelectedPlatform"
+           asp-route-author="@Model.SelectedAuthor" asp-route-sortBy="@Model.SortBy"
+           class="px-2.5 py-1 text-[11px] border transition @(string.IsNullOrEmpty(Model.SelectedGenre) || Model.SelectedGenre == "all" ? "bg-[#e8a838] text-[#111215] border-[#f5b942] font-bold" : "bg-[#12141a] border-[#2e323d] text-[#8b92a5] hover:text-white")">
+            ВСЕ
+        </a>
+        @foreach (var g in Model.AvailableGenres)
+        {
+            <a asp-action="@actionName" asp-route-genre="@g.Name" asp-route-search="@Model.Search"
+               asp-route-rating="@Model.SelectedRating" asp-route-origin="@Model.SelectedOrigin"
+               asp-route-platform="@Model.SelectedPlatform" asp-route-author="@Model.SelectedAuthor" asp-route-sortBy="@Model.SortBy"
+               class="px-2.5 py-1 text-[11px] border transition @(Model.SelectedGenre == g.Name ? "bg-[#e8a838] text-[#111215] border-[#f5b942] font-bold" : "bg-[#12141a] border-[#2e323d] text-[#8b92a5] hover:text-white")">
+                @g.Name
+            </a>
+        }
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5 pt-3 border-t border-[#2e323d] font-mono-retro">
+        <span class="text-[11px] font-bold text-[#8b92a5] uppercase mr-2">БАЛЛ:</span>
+        <a asp-action="@actionName" asp-route-genre="@Model.SelectedGenre" asp-route-search="@Model.Search"
+           asp-route-origin="@Model.SelectedOrigin" asp-route-platform="@Model.SelectedPlatform"
+           asp-route-author="@Model.SelectedAuthor" asp-route-sortBy="@Model.SortBy"
+           class="px-2 py-1 text-[11px] border @(Model.SelectedRating == null ? "bg-[#2dd4bf] text-[#0b1412] border-[#5eead4] font-bold" : "bg-[#12141a] border-[#2e323d] text-[#8b92a5] hover:text-white")">
+            ВСЕ
+        </a>
+        @for (int r = 10; r >= 0; r--)
+        {
+            <a asp-action="@actionName" asp-route-rating="@r" asp-route-genre="@Model.SelectedGenre"
+               asp-route-search="@Model.Search" asp-route-origin="@Model.SelectedOrigin"
+               asp-route-platform="@Model.SelectedPlatform" asp-route-author="@Model.SelectedAuthor" asp-route-sortBy="@Model.SortBy"
+               class="px-2 py-1 text-[11px] border @(Model.SelectedRating == r ? "bg-[#2dd4bf] text-[#0b1412] border-[#5eead4] font-bold" : "bg-[#12141a] border-[#2e323d] text-[#8b92a5] hover:text-white")">
+                @r
+            </a>
+        }
+    </div>
+</form>
+
+@if (!Model.Items.Any())
+{
+    <div class="retro-panel p-10 text-center">
+        <p class="text-sm font-mono-retro text-[#8b92a5] mb-4">[0] По заданным фильтрам ничего не найдено</p>
+        <a asp-action="@actionName" class="inline-block px-4 py-2 text-xs retro-btn retro-btn-primary">
+            СБРОСИТЬ ФИЛЬТРЫ
+        </a>
+    </div>
+}
+else
+{
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        @foreach (var item in Model.Items)
+        {
+            @await Html.PartialAsync("_MediaCard", item)
+        }
+    </div>
+}

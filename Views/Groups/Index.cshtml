@@ -1,0 +1,98 @@
+@model MediaReviewsPortal.Models.GroupsIndexViewModel
+@{
+    ViewData["Title"] = "Группы друзей и папки";
+}
+
+<div class="mb-6 border-b border-[#2e323d] pb-4">
+    <h1 class="text-2xl sm:text-3xl font-bold text-[#eef0f4] font-display uppercase">Группы друзей и папки</h1>
+    <p class="text-xs font-mono-retro text-[#8b92a5] mt-1">Обмен оценками и совместные подборки по папкам.</p>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-5 mb-10">
+    <div class="retro-panel p-5 border-l-4 border-l-[#e8a838]">
+        <h2 class="text-base font-bold text-white mb-4 font-display uppercase">Создать группу</h2>
+        <form asp-action="Create" method="post" class="space-y-3">
+            <div>
+                <label class="block text-[10px] font-mono-retro font-bold text-[#8b92a5] uppercase mb-1">НАЗВАНИЕ *</label>
+                <input type="text" name="Name" required placeholder="Например: Пятничный клуб"
+                       class="retro-input w-full px-3.5 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-[10px] font-mono-retro font-bold text-[#8b92a5] uppercase mb-1">ОПИСАНИЕ</label>
+                <textarea name="Description" rows="2" placeholder="Кратко о группе..."
+                          class="retro-input w-full px-3.5 py-2 text-sm"></textarea>
+            </div>
+            <button type="submit" class="w-full py-2.5 text-xs retro-btn retro-btn-primary">
+                + СОЗДАТЬ ГРУППУ
+            </button>
+        </form>
+    </div>
+
+    <div class="retro-panel p-5 border-l-4 border-l-[#2dd4bf] flex flex-col justify-between">
+        <div>
+            <h2 class="text-base font-bold text-white mb-2 font-display uppercase">Войти по инвайт-коду</h2>
+            <p class="text-xs text-[#8b92a5] mb-4">
+                Введите 6-значный инвайт-код, полученный от создателя группы.
+            </p>
+            <form asp-action="Join" method="post" class="space-y-3">
+                <input type="text" name="inviteCode" required placeholder="KINO67"
+                       class="retro-input w-full px-3.5 py-2.5 text-sm uppercase tracking-widest font-mono-retro font-bold" />
+                <button type="submit" class="w-full py-2.5 text-xs retro-btn retro-btn-teal">
+                    ПРИСОЕДИНИТЬСЯ
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="retro-panel p-5 flex flex-col justify-center">
+        <div class="font-mono-retro text-xs font-bold text-[#e8a838] mb-2">[ INFO ]</div>
+        <h3 class="text-sm font-bold text-white mb-2 font-display uppercase">Как устроен доступ</h3>
+        <ul class="text-xs text-[#8b92a5] space-y-1.5">
+            <li>— Участники группы видят оценки друг друга.</li>
+            <li>— Внутри группы создаются папки под любые подборки.</li>
+            <li>— Папки можно сразу крутить в Колесе Фортуны.</li>
+        </ul>
+    </div>
+</div>
+
+<h2 class="text-lg font-bold text-white mb-4 font-display uppercase border-b border-[#2e323d] pb-2">
+    Мои группы (@Model.MyGroups.Count)
+</h2>
+
+@if (!Model.MyGroups.Any())
+{
+    <div class="retro-panel p-8 text-center text-xs font-mono-retro text-[#8b92a5]">
+        Групп пока нет. Создайте новую или вступите по коду.
+    </div>
+}
+else
+{
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        @foreach (var g in Model.MyGroups)
+        {
+            <div class="retro-card p-5 flex flex-col justify-between">
+                <div>
+                    <div class="flex items-start justify-between gap-2 mb-2.5">
+                        <h3 class="text-lg font-bold text-white font-display uppercase">@g.Name</h3>
+                        <button type="button" onclick="window.portalUi.copyText('@g.InviteCode', 'Код скопирован')"
+                                class="px-2 py-0.5 bg-[#12141a] border border-[#2e323d] hover:border-[#e8a838] text-[#e8a838] text-[11px] font-mono-retro font-bold transition">
+                            #@g.InviteCode
+                        </button>
+                    </div>
+                    <p class="text-xs text-[#8b92a5] line-clamp-2 mb-4">@(string.IsNullOrWhiteSpace(g.Description) ? "Без описания." : g.Description)</p>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between text-[11px] font-mono-retro text-[#8b92a5] pt-3 border-t border-[#2e323d]">
+                        <span>УЧАСТНИКОВ: <strong class="text-white">@g.MembersCount</strong></span>
+                        <span>ПАПОК: <strong class="text-white">@g.FoldersCount</strong></span>
+                    </div>
+                    <a asp-action="Details" asp-route-id="@g.Id"
+                       class="block text-center w-full py-2 text-xs retro-btn retro-btn-primary">
+                        ОТКРЫТЬ ГРУППУ ->
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+}

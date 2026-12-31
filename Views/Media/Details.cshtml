@@ -1,0 +1,213 @@
+@model MediaReviewsPortal.Models.MediaDetailsViewModel
+@{
+    ViewData["Title"] = Model.Media.Title;
+    var isAuth = User.Identity?.IsAuthenticated == true;
+    var fallback = $"https://placehold.co/900x450/111215/8b92a5?text={Uri.EscapeDataString(Model.Media.Title)}";
+    var poster = string.IsNullOrWhiteSpace(Model.Media.PosterUrl) ? fallback : Model.Media.PosterUrl;
+    var ratingClass = Model.AverageRating >= 9 ? "rating-masterpiece"
+        : Model.AverageRating >= 7 ? "rating-great"
+        : Model.AverageRating >= 5 ? "rating-good" : "rating-bad";
+}
+
+<div class="max-w-5xl mx-auto space-y-6">
+    <div class="flex items-center justify-between">
+        <a asp-controller="Media" asp-action="@(Model.Media.MediaType == "Movie" ? "Movies" : "Games")"
+           class="text-xs font-mono-retro text-[#8b92a5] hover:text-[#e8a838] transition">
+            < НАЗАД В КАТАЛОГ
+        </a>
+
+        @if (Model.CanManageMedia)
+        {
+            <div class="flex items-center gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.Media.Id"
+                   class="px-3.5 py-1.5 text-xs retro-btn retro-btn-ghost">
+                    РЕДАКТИРОВАТЬ
+                </a>
+                <form asp-action="Delete" method="post" onsubmit="return confirm('Удалить проект из базы данных?');">
+                    <input type="hidden" name="id" value="@Model.Media.Id" />
+                    <input type="hidden" name="mediaType" value="@Model.Media.MediaType" />
+                    <button type="submit" class="px-3.5 py-1.5 text-xs retro-btn bg-[#e5484d]/15 hover:bg-[#e5484d]/25 text-[#e5484d] border border-[#e5484d]/50">
+                        УДАЛИТЬ
+                    </button>
+                </form>
+            </div>
+        }
+    </div>
+
+    <div class="retro-panel overflow-hidden">
+        <div class="relative h-64 sm:h-80 bg-[#0d0e12]">
+            <img src="@poster" alt="@Model.Media.Title" class="w-full h-full object-cover" onerror="this.src='@fallback'" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#111215] via-[#111215]/50 to-transparent"></div>
+
+            <div class="absolute bottom-5 left-5 right-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap gap-1.5 mb-2">
+                        <span class="px-2 py-0.5 font-mono-retro text-[11px] font-bold bg-[#e8a838] text-[#111215]">
+                            @(Model.Media.MediaType == "Movie" ? "FILM" : "GAME")
+                        </span>
+                        @if (Model.Media.MediaType == "Movie")
+                        {
+                            <span class="px-2 py-0.5 font-mono-retro text-[11px] font-bold bg-[#181a20] text-[#eef0f4] border border-[#2e323d]">
+                                @(Model.Media.Origin == "Русский" ? "RU" : "INTL")
+                            </span>
+                        }
+                        else
+                        {
+                            foreach (var p in Model.Media.Platforms)
+                            {
+                                <span class="plat-tag">@p</span>
+                            }
+                        }
+                        @foreach (var g in Model.Media.Genres)
+                        {
+                            <span class="genre-tag @(g.Name == "Рофл" ? "genre-tag-rofl" : "")">@g.Name</span>
+                        }
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-bold text-white font-display uppercase tracking-tight">@Model.Media.Title</h1>
+                </div>
+
+                <div class="rating-badge @ratingClass text-base px-4 py-2 shrink-0">
+                    @Model.AverageRating.ToString("0.0") / 10
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 space-y-6">
+            @if (isAuth)
+            {
+                <div class="retro-panel p-6 border-l-4 border-l-[#e8a838]">
+                    <h2 class="text-base font-bold text-white mb-4 font-display uppercase">
+                        @(Model.CurrentUserReview != null ? "Моя оценка и рецензия" : "Оценить проект")
+                    </h2>
+                    <form asp-action="SaveReview" method="post" class="space-y-4">
+                        <input type="hidden" name="mediaItemId" value="@Model.Media.Id" />
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[11px] font-mono-retro font-bold text-[#8b92a5] uppercase mb-1.5">ОЦЕНКА (0-10)</label>
+                                <select name="rating" class="retro-input w-full px-3 py-2 text-sm font-mono-retro font-bold text-[#e8a838]">
+                                    @for (int r = 10; r >= 0; r--)
+                                    {
+                                        <option value="@r" selected="@((Model.CurrentUserReview?.Rating ?? 9) == r)">@r / 10</option>
+                                    }
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-mono-retro font-bold text-[#8b92a5] uppercase mb-1.5">ПРИВАТНОСТЬ</label>
+                                <select name="visibility" class="retro-input w-full px-3 py-2 text-sm">
+                                    <option value="Groups" selected="@((Model.CurrentUserReview?.Visibility ?? "Groups") == "Groups")">Только для моих групп</option>
+                                    <option value="Public" selected="@(Model.CurrentUserReview?.Visibility == "Public")">Публично (все видят)</option>
+                                    <option value="Private" selected="@(Model.CurrentUserReview?.Visibility == "Private")">Личное (только я)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-mono-retro font-bold text-[#8b92a5] uppercase mb-1.5">ТЕКСТ РЕЦЕНЗИИ</label>
+                            <textarea name="reviewText" rows="3" required
+                                      placeholder="Кратко или подробно по делу..."
+                                      class="retro-input w-full px-3.5 py-2.5 text-sm">@Model.CurrentUserReview?.ReviewText</textarea>
+                        </div>
+                        <button type="submit" class="px-5 py-2.5 text-xs retro-btn retro-btn-primary">
+                            СОХРАНИТЬ РЕЦЕНЗИЮ
+                        </button>
+                    </form>
+                </div>
+            }
+
+            <div class="space-y-3">
+                <h2 class="text-lg font-bold text-white font-display uppercase border-b border-[#2e323d] pb-2">
+                    Рецензии (@Model.VisibleReviews.Count)
+                </h2>
+                @if (!Model.VisibleReviews.Any())
+                {
+                    <div class="retro-panel p-6 text-center text-xs font-mono-retro text-[#8b92a5]">
+                        Нет доступных рецензий.
+                    </div>
+                }
+                else
+                {
+                    @foreach (var rev in Model.VisibleReviews)
+                    {
+                        var visBadge = rev.Visibility switch
+                        {
+                            "Private" => "PRIVATE",
+                            "Groups" => "GROUPS",
+                            _ => "PUBLIC"
+                        };
+                        <div class="retro-panel p-5">
+                            <div class="flex items-center justify-between gap-3 mb-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-8 h-8 flex items-center justify-center text-xs font-mono-retro font-bold text-[#111215]"
+                                         style="background-color: @rev.AuthorAvatarColor">
+                                        @rev.AuthorDisplayName.Substring(0, 1).ToUpper()
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-white text-sm">@rev.AuthorDisplayName <span class="text-[#8b92a5] font-mono-retro text-xs">@@@rev.AuthorUsername</span></p>
+                                        <p class="text-[11px] font-mono-retro text-[#64748b]">@rev.UpdatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm") // @visBadge</p>
+                                    </div>
+                                </div>
+                                <span class="rating-badge @(rev.Rating >= 8 ? "rating-great" : rev.Rating >= 5 ? "rating-good" : "rating-bad")">
+                                    @rev.Rating/10
+                                </span>
+                            </div>
+                            <p class="text-[#d1d5db] text-sm leading-relaxed whitespace-pre-wrap">@rev.ReviewText</p>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+
+        <div class="space-y-6">
+            <div class="retro-panel p-5 border-l-4 border-l-[#2dd4bf]">
+                <h3 class="text-base font-bold text-white mb-1 font-display uppercase">В папку группы</h3>
+                <p class="text-xs text-[#8b92a5] mb-4">Добавить «@Model.Media.Title» в подборку друзей.</p>
+
+                @if (!isAuth)
+                {
+                    <a asp-controller="Account" asp-action="Login"
+                       class="block text-center w-full py-2.5 text-xs retro-btn retro-btn-primary">
+                        ВОЙТИ ДЛЯ ДОБАВЛЕНИЯ
+                    </a>
+                }
+                else if (!Model.UserFolders.Any())
+                {
+                    <p class="text-xs text-[#e8a838] mb-3 font-mono-retro">Нет доступных папок.</p>
+                    <a asp-controller="Groups" asp-action="Index"
+                       class="block text-center w-full py-2.5 text-xs retro-btn retro-btn-teal">
+                        СОЗДАТЬ ГРУППУ
+                    </a>
+                }
+                else
+                {
+                    <form asp-controller="Groups" asp-action="AddToFolder" method="post" class="space-y-3">
+                        <input type="hidden" name="mediaItemId" value="@Model.Media.Id" />
+                        <input type="hidden" name="returnUrl" value="@Url.Action("Details", "Media", new { id = Model.Media.Id })" />
+
+                        <div>
+                            <label class="block text-[10px] font-mono-retro font-bold text-[#8b92a5] uppercase mb-1">ПАПКА</label>
+                            <select name="folderId" class="retro-input w-full px-3 py-2 text-xs">
+                                @foreach (var opt in Model.UserFolders)
+                                {
+                                    <option value="@opt.FolderId">
+                                        [@opt.FolderIcon] @opt.GroupName -> @opt.FolderName @(opt.AlreadyContains ? "(уже тут)" : "")
+                                    </option>
+                                }
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-mono-retro font-bold text-[#8b92a5] uppercase mb-1">ЗАМЕТКА</label>
+                            <input type="text" name="note" placeholder="Напр: Глянуть в пятницу"
+                                   class="retro-input w-full px-3 py-2 text-xs" />
+                        </div>
+
+                        <button type="submit" class="w-full py-2.5 text-xs retro-btn retro-btn-teal">
+                            + ПОМЕСТИТЬ В ПАПКУ
+                        </button>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,149 @@
+﻿@using MediaReviewsPortal.Infrastructure
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? "";
+    var isAuth = User.Identity?.IsAuthenticated == true;
+    var displayName = User.GetDisplayName();
+    var avatarColor = User.GetAvatarColor();
+    var isAdmin = User.IsInRole("Admin");
+}
+<!DOCTYPE html>
+<html lang="ru" class="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] // RateDeck</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="flex flex-col min-h-screen">
+    <canvas id="confettiCanvas"></canvas>
+
+    <header class="bg-[#14161b] border-b-2 border-[#2e323d] sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 gap-4">
+                <a asp-controller="Home" asp-action="Index" class="flex items-center gap-3 shrink-0 group">
+                    <div class="w-9 h-9 bg-[#e8a838] text-[#111215] flex items-center justify-center font-mono-retro font-extrabold text-sm border border-[#f5b942] shadow-[2px_2px_0px_#07080a]">
+                        RD
+                    </div>
+                    <span class="text-lg font-bold text-[#eef0f4] font-display tracking-tight uppercase group-hover:text-[#e8a838] transition">
+                        RateDeck
+                    </span>
+                </a>
+
+                <nav class="hidden md:flex items-center gap-1 font-mono-retro text-xs">
+                    <a asp-controller="Home" asp-action="Index"
+                       class="px-3 py-2 border transition @(currentController == "Home" && currentAction == "Index" ? "bg-[#e8a838] text-[#111215] border-[#f5b942] font-bold" : "border-transparent text-[#8b92a5] hover:text-white hover:border-[#2e323d]")">
+                        ГЛАВНАЯ
+                    </a>
+                    <a asp-controller="Media" asp-action="Movies"
+                       class="px-3 py-2 border transition @(currentController == "Media" && currentAction == "Movies" ? "bg-[#e8a838] text-[#111215] border-[#f5b942] font-bold" : "border-transparent text-[#8b92a5] hover:text-white hover:border-[#2e323d]")">
+                        ФИЛЬМЫ
+                    </a>
+                    <a asp-controller="Media" asp-action="Games"
+                       class="px-3 py-2 border transition @(currentController == "Media" && currentAction == "Games" ? "bg-[#2dd4bf] text-[#0b1412] border-[#5eead4] font-bold" : "border-transparent text-[#8b92a5] hover:text-white hover:border-[#2e323d]")">
+                        ИГРЫ
+                    </a>
+                    <a asp-controller="Groups" asp-action="Index"
+                       class="px-3 py-2 border transition @(currentController == "Groups" ? "bg-[#e8a838] text-[#111215] border-[#f5b942] font-bold" : "border-transparent text-[#8b92a5] hover:text-white hover:border-[#2e323d]")">
+                        ГРУППЫ
+                    </a>
+                    <a asp-controller="Wheel" asp-action="Index"
+                       class="px-3 py-2 border transition @(currentController == "Wheel" ? "bg-[#e8a838] text-[#111215] border-[#f5b942] font-bold" : "border-transparent text-[#8b92a5] hover:text-white hover:border-[#2e323d]")">
+                        КОЛЕСО
+                    </a>
+                    <a asp-controller="Analytics" asp-action="Index"
+                       class="px-3 py-2 border transition @(currentController == "Analytics" ? "bg-[#e8a838] text-[#111215] border-[#f5b942] font-bold" : "border-transparent text-[#8b92a5] hover:text-white hover:border-[#2e323d]")">
+                        АНАЛИТИКА
+                    </a>
+                    @if (isAdmin)
+                    {
+                        <a asp-controller="Admin" asp-action="Index"
+                           class="px-3 py-2 border transition @(currentController == "Admin" ? "bg-[#e5484d] text-white border-[#e5484d] font-bold" : "border-transparent text-[#e5484d] hover:border-[#e5484d]")">
+                            АДМИН
+                        </a>
+                    }
+                </nav>
+
+                <div class="flex items-center gap-2 shrink-0">
+                    @if (isAuth)
+                    {
+                        <a asp-controller="Media" asp-action="Create"
+                           class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs retro-btn retro-btn-primary">
+                            + ОЦЕНИТЬ
+                        </a>
+                        <a asp-controller="Account" asp-action="Profile"
+                           class="flex items-center gap-2 px-2.5 py-1.5 bg-[#181a20] hover:bg-[#20232b] border border-[#2e323d] transition">
+                            <span class="w-6 h-6 flex items-center justify-center text-[11px] font-mono-retro font-bold text-[#111215]"
+                                  style="background-color: @avatarColor">
+                                @displayName.Substring(0, 1).ToUpper()
+                            </span>
+                            <span class="text-xs font-mono-retro font-bold text-white hidden sm:inline">@displayName</span>
+                        </a>
+                        <form asp-controller="Account" asp-action="Logout" method="post" class="inline">
+                            <button type="submit" class="px-2.5 py-1.5 text-xs retro-btn retro-btn-ghost text-[#8b92a5] hover:text-white">
+                                ВЫХОД
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a asp-controller="Account" asp-action="Login"
+                           class="px-3.5 py-1.5 text-xs retro-btn retro-btn-ghost">
+                            ВХОД
+                        </a>
+                        <a asp-controller="Account" asp-action="Register"
+                           class="px-3.5 py-1.5 text-xs retro-btn retro-btn-primary">
+                            РЕГИСТРАЦИЯ
+                        </a>
+                    }
+                </div>
+            </div>
+
+            <div class="flex md:hidden items-center gap-1.5 pb-2.5 overflow-x-auto text-[11px] font-mono-retro">
+                <a asp-controller="Home" asp-action="Index" class="px-2.5 py-1 bg-[#181a20] border border-[#2e323d] text-gray-200 whitespace-nowrap">ГЛАВНАЯ</a>
+                <a asp-controller="Media" asp-action="Movies" class="px-2.5 py-1 bg-[#181a20] border border-[#2e323d] text-gray-200 whitespace-nowrap">ФИЛЬМЫ</a>
+                <a asp-controller="Media" asp-action="Games" class="px-2.5 py-1 bg-[#181a20] border border-[#2e323d] text-gray-200 whitespace-nowrap">ИГРЫ</a>
+                <a asp-controller="Groups" asp-action="Index" class="px-2.5 py-1 bg-[#181a20] border border-[#2e323d] text-gray-200 whitespace-nowrap">ГРУППЫ</a>
+                <a asp-controller="Wheel" asp-action="Index" class="px-2.5 py-1 bg-[#181a20] border border-[#2e323d] text-gray-200 whitespace-nowrap">КОЛЕСО</a>
+                <a asp-controller="Analytics" asp-action="Index" class="px-2.5 py-1 bg-[#181a20] border border-[#2e323d] text-gray-200 whitespace-nowrap">АНАЛИТИКА</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        @RenderBody()
+    </main>
+
+    <footer class="bg-[#14161b] border-t-2 border-[#2e323d] py-5 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono-retro text-[#8b92a5]">
+            <span class="text-[#eef0f4] font-bold">RATEDECK // КИНО И ИГРЫ</span>
+            <span>ПОРТАЛ РЕЦЕНЗИЙ И ПОДБОРОК</span>
+        </div>
+    </footer>
+
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2"></div>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            @if (TempData["ToastSuccess"] is string sMsg)
+            {
+                @:window.portalUi.showToast(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(sMsg)), 'success');
+            }
+            @if (TempData["ToastError"] is string eMsg)
+            {
+                @:window.portalUi.showToast(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(eMsg)), 'error');
+            }
+            @if (TempData["ToastInfo"] is string iMsg)
+            {
+                @:window.portalUi.showToast(@Html.Raw(System.Text.Json.JsonSerializer.Serialize(iMsg)), 'info');
+            }
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

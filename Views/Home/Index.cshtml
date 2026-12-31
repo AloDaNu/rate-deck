@@ -1,0 +1,126 @@
+﻿@model MediaReviewsPortal.Models.HomeDashboardViewModel
+@{
+    ViewData["Title"] = "Главная";
+    var isAuth = User.Identity?.IsAuthenticated == true;
+}
+
+<section class="retro-panel p-6 sm:p-8 mb-8 border-l-4 border-l-[#e8a838]">
+    <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="max-w-2xl">
+            <div class="inline-block px-2 py-0.5 mb-3 text-[11px] font-mono-retro font-bold bg-[#20232b] text-[#e8a838] border border-[#2e323d]">
+                CATALOG // V2.0
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-bold text-[#eef0f4] font-display uppercase tracking-tight leading-tight mb-3">
+                Архив кино и игр для своей компании
+            </h1>
+            <p class="text-sm text-[#8b92a5] mb-5">
+                Оценки, закрытые группы друзей, тематические папки и случайный выбор на вечер.
+            </p>
+            <div class="flex flex-wrap gap-2.5">
+                @if (isAuth)
+                {
+                    <a asp-controller="Groups" asp-action="Index" class="px-4 py-2.5 text-xs retro-btn retro-btn-primary">
+                        МОИ ГРУППЫ (@Model.UserGroupsCount)
+                    </a>
+                    <a asp-controller="Media" asp-action="Create" class="px-4 py-2.5 text-xs retro-btn retro-btn-ghost">
+                        + ДОБАВИТЬ РЕЦЕНЗИЮ
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login" class="px-5 py-2.5 text-xs retro-btn retro-btn-primary">
+                        ВОЙТИ В АККАУНТ
+                    </a>
+                    <a asp-controller="Account" asp-action="Register" class="px-4 py-2.5 text-xs retro-btn retro-btn-ghost">
+                        РЕГИСТРАЦИЯ
+                    </a>
+                }
+                <a asp-controller="Wheel" asp-action="Index" class="px-4 py-2.5 text-xs retro-btn retro-btn-teal">
+                    КОЛЕСО ФОРТУНЫ
+                </a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 w-full lg:w-80 shrink-0 font-mono-retro">
+            <div class="bg-[#12141a] border border-[#2e323d] p-3.5">
+                <p class="text-[10px] text-[#8b92a5] uppercase">Фильмы</p>
+                <p class="text-2xl font-extrabold text-[#e8a838]">@Model.TotalMovies</p>
+            </div>
+            <div class="bg-[#12141a] border border-[#2e323d] p-3.5">
+                <p class="text-[10px] text-[#8b92a5] uppercase">Игры</p>
+                <p class="text-2xl font-extrabold text-[#2dd4bf]">@Model.TotalGames</p>
+            </div>
+            <div class="bg-[#12141a] border border-[#2e323d] p-3.5">
+                <p class="text-[10px] text-[#8b92a5] uppercase">Рецензии</p>
+                <p class="text-2xl font-extrabold text-[#eef0f4]">@Model.TotalReviews</p>
+            </div>
+            <div class="bg-[#12141a] border border-[#2e323d] p-3.5">
+                <p class="text-[10px] text-[#8b92a5] uppercase">Средняя</p>
+                <p class="text-2xl font-extrabold text-[#e8a838]">@Model.AverageRating.ToString("0.0")</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@if (isAuth && Model.FriendsActivity.Any())
+{
+    <section class="mb-10">
+        <div class="flex items-center justify-between mb-4 border-b border-[#2e323d] pb-2">
+            <h2 class="text-lg font-bold text-[#eef0f4] font-display uppercase">Лента оценок в группах</h2>
+            <a asp-controller="Groups" asp-action="Index" class="text-xs font-mono-retro text-[#e8a838] hover:underline">ВСЕ ГРУППЫ -></a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            @foreach (var act in Model.FriendsActivity)
+            {
+                <a asp-controller="Media" asp-action="Details" asp-route-id="@act.MediaItemId"
+                   class="retro-card p-4 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="w-6 h-6 flex items-center justify-center text-[11px] font-mono-retro font-bold text-[#111215] shrink-0"
+                                      style="background-color: @act.AuthorAvatarColor">
+                                    @act.AuthorDisplayName.Substring(0, 1).ToUpper()
+                                </span>
+                                <span class="text-xs font-mono-retro font-bold text-white truncate">@act.AuthorDisplayName</span>
+                            </div>
+                            <span class="rating-badge @(act.Rating >= 8 ? "rating-great" : act.Rating >= 5 ? "rating-good" : "rating-bad")">
+                                @act.Rating/10
+                            </span>
+                        </div>
+                        <p class="text-sm font-bold text-[#e8a838] mb-1 truncate font-display">
+                            [@(act.MediaType == "Movie" ? "FILM" : "GAME")] @act.MediaTitle
+                        </p>
+                        <p class="text-xs text-[#8b92a5] line-clamp-2">@act.ReviewText</p>
+                    </div>
+                    <p class="text-[10px] font-mono-retro text-[#64748b] mt-3">@act.UpdatedAt.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</p>
+                </a>
+            }
+        </div>
+    </section>
+}
+
+<section class="mb-10">
+    <div class="flex items-center justify-between mb-4 border-b border-[#2e323d] pb-2">
+        <h2 class="text-lg font-bold text-[#eef0f4] font-display uppercase">Последние фильмы</h2>
+        <a asp-controller="Media" asp-action="Movies" class="text-xs font-mono-retro text-[#e8a838] hover:underline">КАТАЛОГ -></a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        @foreach (var item in Model.LatestMovies)
+        {
+            @await Html.PartialAsync("_MediaCard", item)
+        }
+    </div>
+</section>
+
+<section>
+    <div class="flex items-center justify-between mb-4 border-b border-[#2e323d] pb-2">
+        <h2 class="text-lg font-bold text-[#eef0f4] font-display uppercase">Последние игры</h2>
+        <a asp-controller="Media" asp-action="Games" class="text-xs font-mono-retro text-[#2dd4bf] hover:underline">КАТАЛОГ -></a>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        @foreach (var item in Model.LatestGames)
+        {
+            @await Html.PartialAsync("_MediaCard", item)
+        }
+    </div>
+</section>

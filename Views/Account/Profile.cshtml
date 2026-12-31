@@ -1,0 +1,90 @@
+@model MediaReviewsPortal.Models.ProfileViewModel
+@{
+    ViewData["Title"] = "Профиль";
+}
+
+<div class="max-w-5xl mx-auto space-y-8">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="retro-panel p-6 border-l-4 border-l-[#e8a838]">
+            <div class="flex items-center gap-4 mb-5">
+                <div class="w-14 h-14 flex items-center justify-center text-xl font-mono-retro font-extrabold text-[#111215]"
+                     style="background-color: @Model.User.AvatarColor">
+                    @Model.User.DisplayName.Substring(0, 1).ToUpper()
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-white font-display uppercase">@Model.User.DisplayName</h1>
+                    <p class="text-xs font-mono-retro text-[#8b92a5]">@@@Model.User.Username // @Model.User.Role</p>
+                    <p class="text-[11px] font-mono-retro text-[#64748b]">@Model.User.Email</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center mb-6 font-mono-retro">
+                <div class="bg-[#12141a] border border-[#2e323d] p-2.5">
+                    <p class="text-[10px] text-[#8b92a5]">РЕЦЕНЗИЙ</p>
+                    <p class="text-lg font-extrabold text-white">@Model.ReviewsCount</p>
+                </div>
+                <div class="bg-[#12141a] border border-[#2e323d] p-2.5">
+                    <p class="text-[10px] text-[#8b92a5]">СР.БАЛЛ</p>
+                    <p class="text-lg font-extrabold text-[#e8a838]">@Model.AverageRating</p>
+                </div>
+                <div class="bg-[#12141a] border border-[#2e323d] p-2.5">
+                    <p class="text-[10px] text-[#8b92a5]">ГРУПП</p>
+                    <p class="text-lg font-extrabold text-[#2dd4bf]">@Model.GroupsCount</p>
+                </div>
+            </div>
+
+            <form asp-action="UpdateProfile" method="post" class="space-y-3 pt-4 border-t border-[#2e323d]">
+                <h3 class="text-[11px] font-mono-retro font-bold uppercase text-[#8b92a5]">НАСТРОЙКИ ПРОФИЛЯ</h3>
+                <div>
+                    <label class="block text-[10px] font-mono-retro text-[#8b92a5] mb-1">ИМЯ</label>
+                    <input type="text" name="displayName" value="@Model.User.DisplayName" required class="retro-input w-full px-3 py-2 text-sm" />
+                </div>
+                <div>
+                    <label class="block text-[10px] font-mono-retro text-[#8b92a5] mb-1">О СЕБЕ</label>
+                    <textarea name="bio" rows="2" class="retro-input w-full px-3 py-2 text-xs">@Model.User.Bio</textarea>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-mono-retro text-[#8b92a5] mb-1">ЦВЕТ МЕТКИ</label>
+                    <input type="color" name="avatarColor" value="@Model.User.AvatarColor" class="w-full h-9 bg-[#12141a] border border-[#2e323d] cursor-pointer" />
+                </div>
+                <button type="submit" class="w-full py-2 text-xs retro-btn retro-btn-primary">
+                    СОХРАНИТЬ
+                </button>
+            </form>
+        </div>
+
+        <div class="lg:col-span-2 retro-panel p-6">
+            <div class="flex items-center justify-between mb-4 border-b border-[#2e323d] pb-3">
+                <h2 class="text-lg font-bold text-white font-display uppercase">Мои рецензии (@Model.MyReviews.Count)</h2>
+                <a asp-controller="Media" asp-action="Create" class="px-3 py-1.5 text-xs retro-btn retro-btn-primary">+ НОВАЯ</a>
+            </div>
+
+            @if (!Model.MyReviews.Any())
+            {
+                <p class="text-xs font-mono-retro text-[#8b92a5] py-8 text-center">Рецензий пока нет.</p>
+            }
+            else
+            {
+                <div class="space-y-3">
+                    @foreach (var rev in Model.MyReviews)
+                    {
+                        var visText = rev.Visibility switch { "Private" => "PRIVATE", "Groups" => "GROUPS", _ => "PUBLIC" };
+                        <div class="bg-[#12141a] p-4 border border-[#2e323d] flex items-center justify-between gap-4">
+                            <div class="min-w-0">
+                                <a asp-controller="Media" asp-action="Details" asp-route-id="@rev.MediaItemId"
+                                   class="text-sm font-bold text-white hover:text-[#e8a838] truncate block font-display">
+                                    [@(rev.MediaType == "Movie" ? "FILM" : "GAME")] @rev.MediaTitle
+                                </a>
+                                <p class="text-xs text-[#8b92a5] line-clamp-1 mt-0.5">@rev.ReviewText</p>
+                                <p class="text-[10px] font-mono-retro text-[#64748b] mt-1">@visText // @rev.UpdatedAt.ToLocalTime().ToString("dd.MM.yyyy")</p>
+                            </div>
+                            <span class="rating-badge @(rev.Rating >= 8 ? "rating-great" : rev.Rating >= 5 ? "rating-good" : "rating-bad") shrink-0">
+                                @rev.Rating/10
+                            </span>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>

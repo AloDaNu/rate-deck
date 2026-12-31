@@ -1,0 +1,12 @@
+bin/
+obj/
+docs/
+.git/
+.idea/
+.vs/
+.env*
+.neon
+*.docx
+*.md
+*.user
+*.suo

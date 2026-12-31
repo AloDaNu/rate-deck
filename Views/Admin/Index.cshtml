@@ -1,0 +1,105 @@
+@model MediaReviewsPortal.Models.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Панель администратора";
+}
+
+<div class="space-y-8">
+    <div class="border-b border-[#2e323d] pb-4">
+        <h1 class="text-2xl sm:text-3xl font-bold text-white font-display uppercase">Панель администратора</h1>
+        <p class="text-xs font-mono-retro text-[#8b92a5] mt-1">Управление пользователями и справочником жанров.</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 font-mono-retro">
+        <div class="retro-panel p-4">
+            <p class="text-[10px] text-[#8b92a5] uppercase">Пользователи</p>
+            <p class="text-2xl font-extrabold text-white">@Model.Users.Count</p>
+        </div>
+        <div class="retro-panel p-4">
+            <p class="text-[10px] text-[#8b92a5] uppercase">Тайтлы</p>
+            <p class="text-2xl font-extrabold text-[#e8a838]">@Model.TotalMediaItems</p>
+        </div>
+        <div class="retro-panel p-4">
+            <p class="text-[10px] text-[#8b92a5] uppercase">Группы / Папки</p>
+            <p class="text-2xl font-extrabold text-[#2dd4bf]">@Model.TotalGroups / @Model.TotalFolders</p>
+        </div>
+        <div class="retro-panel p-4">
+            <p class="text-[10px] text-[#8b92a5] uppercase">Рецензии</p>
+            <p class="text-2xl font-extrabold text-white">@Model.TotalReviews</p>
+        </div>
+    </div>
+
+    <div class="retro-panel p-6 overflow-x-auto">
+        <h2 class="text-base font-bold text-white mb-4 font-display uppercase">Пользователи</h2>
+        <table class="w-full text-sm text-left">
+            <thead class="text-[11px] font-mono-retro text-[#8b92a5] uppercase border-b border-[#2e323d]">
+                <tr>
+                    <th class="py-3 px-3">Пользователь</th>
+                    <th class="py-3 px-3">Email</th>
+                    <th class="py-3 px-3">Роль</th>
+                    <th class="py-3 px-3">Статус</th>
+                    <th class="py-3 px-3 text-right">Действия</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-[#2e323d]">
+                @foreach (var u in Model.Users)
+                {
+                    <tr>
+                        <td class="py-3 px-3 font-bold text-white">@u.DisplayName <span class="text-xs font-mono-retro font-normal text-[#8b92a5]">@@@u.Username</span></td>
+                        <td class="py-3 px-3 text-xs font-mono-retro text-[#8b92a5]">@u.Email</td>
+                        <td class="py-3 px-3 font-mono-retro">
+                            <span class="px-2 py-0.5 text-[11px] font-bold @(u.Role == "Admin" ? "bg-[#e5484d] text-white" : "bg-[#20232b] text-[#e8a838] border border-[#2e323d]")">
+                                @u.Role
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 font-mono-retro text-xs">
+                            <span class="@(u.IsActive ? "text-[#2dd4bf]" : "text-[#e5484d]")">
+                                @(u.IsActive ? "ACTIVE" : "BLOCKED")
+                            </span>
+                        </td>
+                        <td class="py-3 px-3 text-right space-x-2 font-mono-retro">
+                            <form asp-action="SetRole" method="post" class="inline">
+                                <input type="hidden" name="userId" value="@u.Id" />
+                                <input type="hidden" name="role" value="@(u.Role == "Admin" ? "User" : "Admin")" />
+                                <button type="submit" class="px-2.5 py-1 text-[11px] retro-btn retro-btn-ghost">
+                                    -> @(u.Role == "Admin" ? "User" : "Admin")
+                                </button>
+                            </form>
+                            <form asp-action="ToggleUser" method="post" class="inline">
+                                <input type="hidden" name="userId" value="@u.Id" />
+                                <button type="submit" class="px-2.5 py-1 text-[11px] border @(u.IsActive ? "bg-[#e5484d]/15 text-[#e5484d] border-[#e5484d]/40" : "bg-[#2dd4bf]/15 text-[#2dd4bf] border-[#2dd4bf]/40")">
+                                    @(u.IsActive ? "BLOCK" : "UNBLOCK")
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="retro-panel p-6">
+        <h2 class="text-base font-bold text-white mb-4 font-display uppercase">Справочник жанров</h2>
+        <form asp-action="AddGenre" method="post" class="flex flex-wrap gap-2 mb-5">
+            <input type="text" name="name" required placeholder="Новый жанр..." class="retro-input px-3.5 py-2 text-sm" />
+            <select name="mediaType" class="retro-input px-3.5 py-2 text-xs font-mono-retro">
+                <option value="Movie">FILM</option>
+                <option value="Game">GAME</option>
+            </select>
+            <input type="hidden" name="badgeColor" value="amber" />
+            <button type="submit" class="px-4 py-2 text-xs retro-btn retro-btn-primary">+ ДОБАВИТЬ</button>
+        </form>
+
+        <div class="flex flex-wrap gap-2 font-mono-retro">
+            @foreach (var g in Model.Genres)
+            {
+                <div class="flex items-center gap-2 px-2.5 py-1 bg-[#12141a] border border-[#2e323d] text-xs">
+                    <span>[@(g.MediaType == "Movie" ? "F" : "G")] @g.Name</span>
+                    <form asp-action="DeleteGenre" method="post" class="inline">
+                        <input type="hidden" name="id" value="@g.Id" />
+                        <button type="submit" class="text-[#8b92a5] hover:text-[#e5484d]">X</button>
+                    </form>
+                </div>
+            }
+        </div>
+    </div>
+</div>

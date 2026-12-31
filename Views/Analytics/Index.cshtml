@@ -1,0 +1,118 @@
+@model MediaReviewsPortal.Models.AnalyticsViewModel
+@{
+    ViewData["Title"] = "Аналитика";
+    var maxHist = Model.RatingHistogram.Values.Any() ? Math.Max(Model.RatingHistogram.Values.Max(), 1) : 1;
+    var maxGen = Model.TopGenres.Values.Any() ? Math.Max(Model.TopGenres.Values.Max(), 1) : 1;
+}
+
+<div class="space-y-8">
+    <div class="border-b border-[#2e323d] pb-4">
+        <h1 class="text-2xl sm:text-3xl font-bold text-white font-display uppercase">Аналитика и рейтинг критиков</h1>
+        <p class="text-xs font-mono-retro text-[#8b92a5] mt-1">Статистика оценок, зал славы авторов и популярные жанры.</p>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-5 gap-4 font-mono-retro">
+        <div class="retro-panel p-4">
+            <p class="text-[10px] text-[#8b92a5] uppercase">Рецензии</p>
+            <p class="text-2xl font-extrabold text-white">@Model.TotalReviews</p>
+        </div>
+        <div class="retro-panel p-4">
+            <p class="text-[10px] text-[#8b92a5] uppercase">Фильмы</p>
+            <p class="text-2xl font-extrabold text-[#e8a838]">@Model.TotalMovies</p>
+        </div>
+        <div class="retro-panel p-4">
+            <p class="text-[10px] text-[#8b92a5] uppercase">Игры</p>
+            <p class="text-2xl font-extrabold text-[#2dd4bf]">@Model.TotalGames</p>
+        </div>
+        <div class="retro-panel p-4">
+            <p class="text-[10px] text-[#8b92a5] uppercase">Группы</p>
+            <p class="text-2xl font-extrabold text-[#60a5fa]">@Model.TotalGroups</p>
+        </div>
+        <div class="retro-panel p-4">
+            <p class="text-[10px] text-[#8b92a5] uppercase">Средняя</p>
+            <p class="text-2xl font-extrabold text-[#e8a838]">@Model.OverallAverageRating.ToString("0.0")</p>
+        </div>
+    </div>
+
+    <div class="retro-panel p-6">
+        <h2 class="text-lg font-bold text-white mb-4 font-display uppercase">Зал славы критиков</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            @for (int i = 0; i < Model.Leaderboard.Count; i++)
+            {
+                var u = Model.Leaderboard[i];
+                var rank = $"#{i + 1}";
+                <div class="bg-[#12141a] p-4 border border-[#2e323d] space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-xs font-mono-retro font-extrabold px-1.5 py-0.5 @(i == 0 ? "bg-[#e8a838] text-[#111215]" : "bg-[#20232b] text-[#8b92a5]")">@rank</span>
+                            <span class="w-7 h-7 flex items-center justify-center text-xs font-mono-retro font-bold text-[#111215]"
+                                  style="background-color: @u.AvatarColor">@u.DisplayName.Substring(0, 1).ToUpper()</span>
+                            <div>
+                                <p class="font-bold text-white text-sm">@u.DisplayName</p>
+                                <p class="text-[10px] font-mono-retro text-[#8b92a5]">ТОП ЖАНР: @u.FavoriteGenre</p>
+                            </div>
+                        </div>
+                        <span class="px-2 py-0.5 text-[11px] font-mono-retro font-bold bg-[#20232b] text-[#e8a838] border border-[#2e323d]">
+                            @u.ReviewsCount РЕЦ.
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-4 gap-1.5 text-center text-[10px] font-mono-retro">
+                        <div class="bg-[#181a20] border border-[#2e323d] p-1.5">
+                            <p class="text-[#8b92a5]">СР.БАЛЛ</p>
+                            <p class="font-bold text-[#e8a838]">@u.AverageRating</p>
+                        </div>
+                        <div class="bg-[#181a20] border border-[#2e323d] p-1.5">
+                            <p class="text-[#8b92a5]">F / G</p>
+                            <p class="font-bold text-white">@u.MoviesCount / @u.GamesCount</p>
+                        </div>
+                        <div class="bg-[#181a20] border border-[#2e323d] p-1.5">
+                            <p class="text-[#8b92a5]">8-10</p>
+                            <p class="font-bold text-[#2dd4bf]">@u.HighRatingsCount</p>
+                        </div>
+                        <div class="bg-[#181a20] border border-[#2e323d] p-1.5">
+                            <p class="text-[#8b92a5]">0-4</p>
+                            <p class="font-bold text-[#e5484d]">@u.LowRatingsCount</p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="retro-panel p-6">
+            <h2 class="text-base font-bold text-white mb-4 font-display uppercase">Распределение оценок (0-10)</h2>
+            <div class="space-y-2.5 font-mono-retro">
+                @for (int r = 10; r >= 0; r--)
+                {
+                    var cnt = Model.RatingHistogram.GetValueOrDefault(r, 0);
+                    var pct = (int)Math.Round(cnt * 100.0 / maxHist);
+                    <div class="flex items-center gap-3 text-xs">
+                        <span class="w-8 text-right font-bold text-[#eef0f4]">@r</span>
+                        <div class="flex-1 h-4 bg-[#12141a] border border-[#2e323d] overflow-hidden">
+                            <div class="h-full bg-[#e8a838]" style="width: @pct%"></div>
+                        </div>
+                        <span class="w-8 text-[#8b92a5]">@cnt</span>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="retro-panel p-6">
+            <h2 class="text-base font-bold text-white mb-4 font-display uppercase">Популярность жанров</h2>
+            <div class="space-y-2.5 font-mono-retro">
+                @foreach (var kv in Model.TopGenres)
+                {
+                    var pct = (int)Math.Round(kv.Value * 100.0 / maxGen);
+                    <div class="flex items-center gap-3 text-xs">
+                        <span class="w-28 text-right font-bold text-[#eef0f4] truncate">@kv.Key</span>
+                        <div class="flex-1 h-4 bg-[#12141a] border border-[#2e323d] overflow-hidden">
+                            <div class="h-full bg-[#2dd4bf]" style="width: @pct%"></div>
+                        </div>
+                        <span class="w-8 text-[#8b92a5]">@kv.Value</span>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

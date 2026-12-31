@@ -1,0 +1,323 @@
+@model MediaReviewsPortal.Models.GroupDetailsViewModel
+@{
+    ViewData["Title"] = Model.Group.Name;
+    var activeFolder = Model.Folders.FirstOrDefault(f => f.Id == Model.SelectedFolderId) ?? Model.Folders.FirstOrDefault();
+    var isOwner = Model.Group.OwnerId == Model.CurrentUserId;
+}
+
+<div class="space-y-8">
+    <section class="retro-panel p-6 border-l-4 border-l-[#e8a838]">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+                <a asp-action="Index" class="text-xs font-mono-retro text-[#8b92a5] hover:text-[#e8a838] mb-2 inline-block">&lt;- КО ВСЕМ ГРУППАМ</a>
+                <div class="flex flex-wrap items-center gap-3 mb-2">
+                    <h1 class="text-2xl sm:text-3xl font-bold text-white font-display uppercase">@Model.Group.Name</h1>
+                    <button type="button" onclick="window.portalUi.copyText('@Model.Group.InviteCode', 'Код скопирован')"
+                            class="px-2.5 py-1 bg-[#12141a] border border-[#2e323d] hover:border-[#e8a838] text-[#e8a838] text-xs font-mono-retro font-bold transition">
+                        КОД: @Model.Group.InviteCode
+                    </button>
+                </div>
+                <p class="text-sm text-[#8b92a5] max-w-2xl">@Model.Group.Description</p>
+                <p class="text-[11px] font-mono-retro text-[#64748b] mt-2">
+                    ВЛАДЕЛЕЦ: <strong class="text-white">@Model.Group.OwnerDisplayName</strong> // УЧАСТНИКОВ: <strong class="text-white">@Model.Members.Count</strong> // ПАПОК: <strong class="text-white">@Model.Folders.Count</strong>
+                </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                @if (activeFolder != null && activeFolder.Items.Any())
+                {
+                    <a asp-controller="Wheel" asp-action="Index" asp-route-folderId="@activeFolder.Id"
+                       class="px-4 py-2 text-xs retro-btn retro-btn-teal">
+                        КРУТИТЬ ПАПКУ «@activeFolder.Name»
+                    </a>
+                }
+                @if (isOwner)
+                {
+                    <button type="button" onclick="document.getElementById('editGroupBox').classList.toggle('hidden')"
+                            class="px-3.5 py-2 text-xs retro-btn retro-btn-ghost">
+                        РЕДАКТИРОВАТЬ
+                    </button>
+                    <form asp-action="DeleteGroup" method="post" onsubmit="return confirm('Удалить группу и все её папки?');">
+                        <input type="hidden" name="groupId" value="@Model.Group.Id" />
+                        <button type="submit" class="px-3.5 py-2 text-xs retro-btn bg-[#e5484d]/15 hover:bg-[#e5484d]/25 text-[#e5484d] border border-[#e5484d]/50">
+                            УДАЛИТЬ ГРУППУ
+                        </button>
+                    </form>
+                }
+            </div>
+        </div>
+
+        @if (isOwner)
+        {
+            <div id="editGroupBox" class="hidden mt-5 pt-5 border-t border-[#2e323d]">
+                <form asp-action="UpdateGroup" method="post" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+                    <input type="hidden" name="groupId" value="@Model.Group.Id" />
+                    <div class="sm:col-span-4">
+                        <label class="block text-[10px] font-mono-retro font-bold text-[#8b92a5] uppercase mb-1">НАЗВАНИЕ ГРУППЫ *</label>
+                        <input type="text" name="name" value="@Model.Group.Name" required maxlength="120"
+                               class="retro-input w-full px-3 py-2 text-sm" />
+                    </div>
+                    <div class="sm:col-span-6">
+                        <label class="block text-[10px] font-mono-retro font-bold text-[#8b92a5] uppercase mb-1">ОПИСАНИЕ</label>
+                        <input type="text" name="description" value="@Model.Group.Description" maxlength="500"
+                               class="retro-input w-full px-3 py-2 text-sm" />
+                    </div>
+                    <div class="sm:col-span-2 flex gap-2">
+                        <button type="submit" class="flex-1 py-2 text-xs retro-btn retro-btn-primary">СОХРАНИТЬ</button>
+                        <button type="button" onclick="document.getElementById('editGroupBox').classList.add('hidden')"
+                                class="px-3 py-2 text-xs retro-btn retro-btn-ghost">X</button>
+                    </div>
+                </form>
+            </div>
+        }
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-4 space-y-6">
+            <div class="retro-panel p-5">
+                <h2 class="text-base font-bold text-white mb-3 font-display uppercase">Папки группы</h2>
+                <div class="space-y-2 mb-5">
+                    @if (!Model.Folders.Any())
+                    {
+                        <p class="text-xs font-mono-retro text-[#8b92a5]">Папок пока нет.</p>
+                    }
+                    @foreach (var f in Model.Folders)
+                    {
+                        var isSelected = activeFolder?.Id == f.Id;
+                        <a asp-action="Details" asp-route-id="@Model.Group.Id" asp-route-folderId="@f.Id"
+                           class="flex items-center justify-between p-3 border transition @(isSelected ? "bg-[#20232b] border-[#e8a838] text-white" : "bg-[#12141a] border-[#2e323d] text-[#8b92a5] hover:border-[#454b5b] hover:text-white")">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="px-1.5 py-0.5 text-[10px] font-mono-retro font-bold text-[#111215] shrink-0" style="background-color: @f.Color">@f.Icon</span>
+                                <div class="min-w-0">
+                                    <p class="text-sm font-bold truncate">@f.Name</p>
+                                    <p class="text-[11px] font-mono-retro text-[#64748b] truncate">ТАЙТЛОВ: @f.Items.Count</p>
+                                </div>
+                            </div>
+                        </a>
+                    }
+                </div>
+
+                <div class="pt-4 border-t border-[#2e323d]">
+                    <h3 class="text-[11px] font-mono-retro font-bold uppercase text-[#8b92a5] mb-3">+ НОВАЯ ПАПКА</h3>
+                    <form asp-action="CreateFolder" method="post" class="space-y-2.5">
+                        <input type="hidden" name="groupId" value="@Model.Group.Id" />
+                        <input type="text" name="name" required placeholder="Название папки..."
+                               class="retro-input w-full px-3 py-2 text-sm" />
+                        <input type="text" name="description" placeholder="Описание (необязательно)"
+                               class="retro-input w-full px-3 py-2 text-xs" />
+                        <div class="grid grid-cols-2 gap-2 font-mono-retro">
+                            <select name="icon" class="retro-input px-2.5 py-2 text-xs">
+                                <option value="DIR">DIR // Папка</option>
+                                <option value="TOP">TOP // Шедевры</option>
+                                <option value="EVE">EVE // На вечер</option>
+                                <option value="ROFL">ROFL // Рофл</option>
+                                <option value="COOP">COOP // Кооп</option>
+                                <option value="HOT">HOT // Хайп</option>
+                                <option value="DARK">DARK // Хоррор</option>
+                            </select>
+                            <select name="color" class="retro-input px-2.5 py-2 text-xs">
+                                <option value="#e8a838">Янтарный</option>
+                                <option value="#2dd4bf">Бирюзовый</option>
+                                <option value="#60a5fa">Синий</option>
+                                <option value="#e5484d">Красный</option>
+                                <option value="#d1d5db">Светлый</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full py-2 text-xs retro-btn retro-btn-primary">
+                            СОЗДАТЬ ПАПКУ
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="retro-panel p-5">
+                <h2 class="text-base font-bold text-white mb-3 font-display uppercase">Участники (@Model.Members.Count)</h2>
+                <form asp-action="AddMember" method="post" class="flex gap-2 mb-4">
+                    <input type="hidden" name="groupId" value="@Model.Group.Id" />
+                    <input type="text" name="username" required placeholder="Логин (egor, leha...)"
+                           class="retro-input flex-1 px-3 py-2 text-xs font-mono-retro" />
+                    <button type="submit" class="px-3 py-2 text-xs retro-btn retro-btn-teal shrink-0">
+                        + ДОБАВИТЬ
+                    </button>
+                </form>
+
+                <div class="space-y-2">
+                    @foreach (var m in Model.Members)
+                    {
+                        <div class="flex items-center justify-between p-2.5 bg-[#12141a] border border-[#2e323d]">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="w-7 h-7 flex items-center justify-center text-[11px] font-mono-retro font-bold text-[#111215] shrink-0"
+                                      style="background-color: @m.AvatarColor">
+                                    @m.DisplayName.Substring(0, 1).ToUpper()
+                                </span>
+                                <div class="min-w-0">
+                                    <p class="text-xs font-bold text-white truncate">
+                                        @m.DisplayName
+                                        @if (m.MemberRole == "Owner")
+                                        {
+                                            <span class="text-[10px] font-mono-retro px-1 bg-[#e8a838]/20 text-[#e8a838] ml-1">OWNER</span>
+                                        }
+                                    </p>
+                                    <p class="text-[10px] font-mono-retro text-[#64748b]">@@@m.Username // @m.ReviewsCount рец. // @m.AverageRating</p>
+                                </div>
+                            </div>
+                            @if (isOwner && m.UserId != Model.CurrentUserId)
+                            {
+                                <form asp-action="RemoveMember" method="post">
+                                    <input type="hidden" name="groupId" value="@Model.Group.Id" />
+                                    <input type="hidden" name="targetUserId" value="@m.UserId" />
+                                    <button type="submit" title="Убрать" class="text-xs font-mono-retro text-[#8b92a5] hover:text-[#e5484d] px-2">X</button>
+                                </form>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-8 space-y-6">
+            @if (activeFolder != null)
+            {
+                <div class="retro-panel p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-[#2e323d]">
+                        <div class="flex items-center gap-3">
+                            <span class="px-2.5 py-1 text-xs font-mono-retro font-extrabold text-[#111215]" style="background-color: @activeFolder.Color">
+                                @activeFolder.Icon
+                            </span>
+                            <div>
+                                <h2 class="text-xl font-bold text-white font-display uppercase">@activeFolder.Name</h2>
+                                <p class="text-xs font-mono-retro text-[#8b92a5]">
+                                    @activeFolder.Description // Создал: @activeFolder.CreatedByName
+                                </p>
+                            </div>
+                        </div>
+
+                        <form asp-action="DeleteFolder" method="post" onsubmit="return confirm('Удалить папку «@activeFolder.Name»?');">
+                            <input type="hidden" name="groupId" value="@Model.Group.Id" />
+                            <input type="hidden" name="folderId" value="@activeFolder.Id" />
+                            <button type="submit" class="px-3 py-1.5 text-[11px] retro-btn bg-[#e5484d]/15 hover:bg-[#e5484d]/25 text-[#e5484d] border border-[#e5484d]/40">
+                                УДАЛИТЬ ПАПКУ
+                            </button>
+                        </form>
+                    </div>
+
+                    <form asp-action="AddToFolder" method="post" class="grid grid-cols-1 sm:grid-cols-12 gap-2 mb-6 bg-[#12141a] p-3 border border-[#2e323d]">
+                        <input type="hidden" name="groupId" value="@Model.Group.Id" />
+                        <input type="hidden" name="folderId" value="@activeFolder.Id" />
+                        <div class="sm:col-span-5">
+                            <select name="mediaItemId" required class="retro-input w-full px-3 py-2 text-xs">
+                                <option value="">— Выберите фильм или игру —</option>
+                                @foreach (var t in Model.AllCatalogTitles)
+                                {
+                                    <option value="@t.Id">[@(t.MediaType == "Movie" ? "FILM" : "GAME")] @t.Title</option>
+                                }
+                            </select>
+                        </div>
+                        <div class="sm:col-span-4">
+                            <input type="text" name="note" placeholder="Заметка для группы..."
+                                   class="retro-input w-full px-3 py-2 text-xs" />
+                        </div>
+                        <div class="sm:col-span-3">
+                            <button type="submit" class="w-full py-2 text-xs retro-btn retro-btn-primary">
+                                + В ПАПКУ
+                            </button>
+                        </div>
+                    </form>
+
+                    @if (!activeFolder.Items.Any())
+                    {
+                        <div class="text-center py-8 font-mono-retro text-xs text-[#8b92a5]">
+                            [EMPTY] В этой папке пока нет тайтлов.
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            @foreach (var item in activeFolder.Items)
+                            {
+                                var fallback = $"https://placehold.co/300x200/111215/8b92a5?text={Uri.EscapeDataString(item.Title)}";
+                                var poster = string.IsNullOrWhiteSpace(item.PosterUrl) ? fallback : item.PosterUrl;
+                                <div class="bg-[#12141a] border border-[#2e323d] hover:border-[#e8a838] flex gap-3 p-3 transition">
+                                    <a asp-controller="Media" asp-action="Details" asp-route-id="@item.MediaItemId" class="w-20 h-28 shrink-0 bg-[#0d0e12] border border-[#2e323d] overflow-hidden">
+                                        <img src="@poster" alt="@item.Title" class="w-full h-full object-cover" onerror="this.src='@fallback'" />
+                                    </a>
+                                    <div class="flex-1 min-w-0 flex flex-col justify-between">
+                                        <div>
+                                            <div class="flex items-start justify-between gap-2">
+                                                <a asp-controller="Media" asp-action="Details" asp-route-id="@item.MediaItemId"
+                                                   class="text-sm font-bold text-white hover:text-[#e8a838] truncate font-display">
+                                                    [@(item.MediaType == "Movie" ? "F" : "G")] @item.Title
+                                                </a>
+                                                <span class="text-xs font-mono-retro font-bold text-[#e8a838] shrink-0">@item.GroupAverageRating.ToString("0.#")/10</span>
+                                            </div>
+                                            @if (!string.IsNullOrWhiteSpace(item.Note))
+                                            {
+                                                <p class="text-xs text-[#2dd4bf] mt-1 line-clamp-2">@item.Note</p>
+                                            }
+                                            <p class="text-[10px] font-mono-retro text-[#64748b] mt-1">ДОБАВИЛ: @item.AddedByName</p>
+                                        </div>
+                                        <div class="flex items-center justify-between pt-2 font-mono-retro">
+                                            <a asp-controller="Media" asp-action="Details" asp-route-id="@item.MediaItemId"
+                                               class="text-[11px] font-bold text-[#e8a838] hover:underline">ОТКРЫТЬ -></a>
+                                            <form asp-action="RemoveFromFolder" method="post">
+                                                <input type="hidden" name="groupId" value="@Model.Group.Id" />
+                                                <input type="hidden" name="folderId" value="@activeFolder.Id" />
+                                                <input type="hidden" name="mediaItemId" value="@item.MediaItemId" />
+                                                <button type="submit" class="text-[11px] text-[#8b92a5] hover:text-[#e5484d]">УБРАТЬ</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+
+            <div class="retro-panel p-6">
+                <h2 class="text-lg font-bold text-white mb-4 font-display uppercase border-b border-[#2e323d] pb-2">
+                    Оценки участников группы (@Model.ReviewsFeed.Count)
+                </h2>
+                @if (!Model.ReviewsFeed.Any())
+                {
+                    <p class="text-xs font-mono-retro text-[#8b92a5]">Оценок пока нет.</p>
+                }
+                else
+                {
+                    <div class="space-y-3">
+                        @foreach (var rev in Model.ReviewsFeed)
+                        {
+                            <div class="bg-[#12141a] p-4 border border-[#2e323d] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div class="min-w-0">
+                                    <div class="flex items-center gap-2 mb-1">
+                                        <span class="w-5 h-5 flex items-center justify-center text-[10px] font-mono-retro font-bold text-[#111215]"
+                                              style="background-color: @rev.AuthorAvatarColor">
+                                            @rev.AuthorDisplayName.Substring(0, 1).ToUpper()
+                                        </span>
+                                        <span class="text-xs font-mono-retro font-bold text-white">@rev.AuthorDisplayName</span>
+                                        <span class="text-xs text-[#64748b]">-></span>
+                                        <a asp-controller="Media" asp-action="Details" asp-route-id="@rev.MediaItemId"
+                                           class="text-sm font-bold text-[#e8a838] hover:underline truncate font-display">
+                                            [@(rev.MediaType == "Movie" ? "FILM" : "GAME")] @rev.MediaTitle
+                                        </a>
+                                    </div>
+                                    <p class="text-xs text-[#8b92a5] line-clamp-2">@rev.ReviewText</p>
+                                </div>
+
+                                <div class="flex items-center gap-2 shrink-0">
+                                    <span class="rating-badge @(rev.Rating >= 8 ? "rating-great" : rev.Rating >= 5 ? "rating-good" : "rating-bad")">
+                                        @rev.Rating/10
+                                    </span>
+                                    <a asp-controller="Media" asp-action="Details" asp-route-id="@rev.MediaItemId"
+                                       class="px-2.5 py-1 text-[11px] retro-btn retro-btn-ghost">
+                                        ОТКРЫТЬ
+                                    </a>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+</div>
